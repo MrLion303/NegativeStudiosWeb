@@ -195,6 +195,7 @@ function initOverlandCountdown(){
 
   // 20 de diciembre de 2026 a las 21:00 UTC.
   const endDate=Date.UTC(2026,11,20,21,0,0);
+  let intervalId=null;
 
   function updateCountdown(){
     const diff=endDate-Date.now();
@@ -202,7 +203,7 @@ function initOverlandCountdown(){
     if(diff<=0){
       title.textContent='¡OVERLAND HA COMENZADO!';
       countdown.style.display='none';
-      window.clearInterval(intervalId);
+      if(intervalId!==null)window.clearInterval(intervalId);
       return;
     }
 
@@ -220,7 +221,7 @@ function initOverlandCountdown(){
   }
 
   updateCountdown();
-  const intervalId=window.setInterval(updateCountdown,1000);
+  if(endDate>Date.now())intervalId=window.setInterval(updateCountdown,1000);
 }
 
 
