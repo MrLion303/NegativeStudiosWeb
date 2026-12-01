@@ -109,14 +109,14 @@ function installOverlandStyles(){
     '.overland-coming-soon{display:flex;justify-content:center;align-items:center;width:100%;padding:12px 20px 76px;background:transparent;text-align:center}',
     '.overland-coming-soon-inner{width:min(666px,100%);margin:0 auto}',
     '.overland-coming-soon-image{display:block;width:100%;max-width:666px;height:auto;margin:0 auto 10px}',
-    '.overland-coming-soon-text{position:relative;top:-10px;font-family:"Bebas Neue",sans-serif!important;font-size:clamp(3.3rem,9vw,5rem);line-height:1;letter-spacing:5px;color:#f5f17d;animation:overlandBlinkText 1s infinite alternate}',
+    '.overland-coming-soon-text{position:relative;top:-10px;font-family:"Bebas Neue",sans-serif!important;font-size:clamp(1.65rem,4.5vw,2.65rem);line-height:1;letter-spacing:3px;color:#f5f17d;animation:overlandBlinkText 1s infinite alternate}',
     '.overland-countdown{display:flex;justify-content:center;align-items:flex-start;gap:clamp(5px,2vw,18px);margin:-2px auto 0;padding:0 8px;color:#f5f17d;font-family:"Bebas Neue",sans-serif;font-variant-numeric:tabular-nums}',
     '.overland-countdown-unit{display:flex;flex-direction:column;align-items:center;min-width:clamp(42px,9vw,75px);animation:overlandBlinkText 1s infinite alternate}',
     '.overland-countdown-unit span{font-size:clamp(2.8rem,8vw,5rem);line-height:.95}',
     '.overland-countdown-unit small{margin-top:9px;font-size:clamp(1rem,2vw,1.3rem);letter-spacing:2px;color:#f5f17d}',
     '.overland-countdown-separator{font-size:clamp(2.8rem,7vw,4.5rem);line-height:.9;animation:overlandBlinkText 1s infinite alternate}',
     '@keyframes overlandBlinkText{0%{color:#f5f17d}100%{color:#773407}}',
-    '@media(max-width:600px){.overland-progress-section{padding:42px 16px 22px}.overland-progress-title{margin-bottom:25px}.overland-progress-info{font-size:13px;gap:10px}.overland-progress-track{height:22px}.overland-coming-soon{padding:8px 16px 56px}.overland-coming-soon-text{letter-spacing:3px}.overland-countdown{gap:3px}.overland-countdown-unit{min-width:38px}}',
+    '@media(max-width:600px){.overland-progress-section{padding:42px 16px 22px}.overland-progress-title{margin-bottom:25px}.overland-progress-info{font-size:13px;gap:10px}.overland-progress-track{height:22px}.overland-coming-soon{padding:8px 16px 56px}.overland-coming-soon-text{letter-spacing:2px}.overland-countdown{gap:3px}.overland-countdown-unit{min-width:38px}}',
     '@media(prefers-reduced-motion:reduce){.overland-progress-title,.overland-progress-fill,.overland-progress-fill:after,.overland-coming-soon-text,.overland-countdown-unit,.overland-countdown-separator{animation:none!important;transition:none!important}}'
   ].join('\n');
   document.head.appendChild(style);
@@ -193,21 +193,14 @@ function initOverlandCountdown(){
   const countdown=document.getElementById('overlandCountdown');
   if(!title||!countdown)return;
 
-  // 20 de diciembre de 2026 a las 21:00 UTC.
-  const endDate=Date.UTC(2026,11,20,21,0,0);
+  // Primera etapa: estreno del tráiler de gameplay.
+  const trailerEnd=Date.UTC(2026,11,20,21,0,0);
+  // Segunda etapa: inicio del evento.
+  const eventEnd=Date.UTC(2027,0,31,21,0,0);
   let intervalId=null;
 
-  function updateCountdown(){
-    const diff=endDate-Date.now();
-
-    if(diff<=0){
-      title.textContent='¡OVERLAND HA COMENZADO!';
-      countdown.style.display='none';
-      if(intervalId!==null)window.clearInterval(intervalId);
-      return;
-    }
-
-    const totalSeconds=Math.floor(diff/1000);
+  function renderRemaining(endDate){
+    const totalSeconds=Math.max(0,Math.floor((endDate-Date.now())/1000));
     const days=Math.floor(totalSeconds/86400);
     const hours=Math.floor((totalSeconds%86400)/3600);
     const minutes=Math.floor((totalSeconds%3600)/60);
@@ -220,8 +213,38 @@ function initOverlandCountdown(){
     document.getElementById('overlandSeconds').textContent=format(seconds);
   }
 
+  function updateCountdown(){
+    const now=Date.now();
+
+    if(now<trailerEnd){
+      title.textContent='TRAILER GAMEPLAY';
+      title.style.display='';
+      countdown.style.display='flex';
+      renderRemaining(trailerEnd);
+      return;
+    }
+
+    if(now<eventEnd){
+      // Al terminar el contador del tráiler, comienza la cuenta del evento.
+      title.textContent='';
+      title.style.display='none';
+      countdown.style.display='flex';
+      renderRemaining(eventEnd);
+      return;
+    }
+
+    // El evento ya llegó a su fecha de inicio y finaliza la cuenta regresiva.
+    title.textContent='EVENTO TERMINADO';
+    title.style.display='';
+    countdown.style.display='none';
+    if(intervalId!==null){
+      window.clearInterval(intervalId);
+      intervalId=null;
+    }
+  }
+
   updateCountdown();
-  if(endDate>Date.now())intervalId=window.setInterval(updateCountdown,1000);
+  if(Date.now()<eventEnd)intervalId=window.setInterval(updateCountdown,1000);
 }
 
 
