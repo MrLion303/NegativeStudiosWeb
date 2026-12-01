@@ -38,7 +38,21 @@ function comments(){return `<section id="projectComments" class="project-comment
 function overlandMarkup(){
   if(key!=='overland')return '';
   return '<section class="overland-progress-section" aria-labelledby="overlandProgressTitle"><div class="overland-progress-inner"><h2 class="overland-progress-title" id="overlandProgressTitle">Progreso de OVERLAND</h2><div id="overlandProgressContainer" aria-live="polite">Cargando progreso...</div></div></section>'+
-  '<section class="overland-coming-soon" aria-label="Próximamente"><div class="overland-coming-soon-inner"><img class="overland-coming-soon-image" src="https://imgur.com/DVtvH2Z.png" alt="DESENLACE" loading="lazy"><div class="overland-coming-soon-text">MUY PRONTO</div></div></section>';
+  '<section class="overland-coming-soon" aria-label="Cuenta regresiva de OVERLAND">'+
+    '<div class="overland-coming-soon-inner">'+
+      '<img class="overland-coming-soon-image" src="https://imgur.com/DVtvH2Z.png" alt="DESENLACE" loading="lazy">'+
+      '<div class="overland-coming-soon-text" id="overlandCountdownTitle">TRAILER GAMEPLAY</div>'+
+      '<div class="overland-countdown" id="overlandCountdown" aria-label="Tiempo restante para el inicio de OVERLAND">'+
+        '<div class="overland-countdown-unit"><span id="overlandDays">00</span><small>D</small></div>'+
+        '<span class="overland-countdown-separator" aria-hidden="true">:</span>'+
+        '<div class="overland-countdown-unit"><span id="overlandHours">00</span><small>H</small></div>'+
+        '<span class="overland-countdown-separator" aria-hidden="true">:</span>'+
+        '<div class="overland-countdown-unit"><span id="overlandMinutes">00</span><small>M</small></div>'+
+        '<span class="overland-countdown-separator" aria-hidden="true">:</span>'+
+        '<div class="overland-countdown-unit"><span id="overlandSeconds">00</span><small>S</small></div>'+
+      '</div>'+
+    '</div>'+
+  '</section>';
 }
 function installOverlandStyles(){
   if(key!=='overland'||document.getElementById('overland-page-styles'))return;
@@ -96,9 +110,14 @@ function installOverlandStyles(){
     '.overland-coming-soon-inner{width:min(666px,100%);margin:0 auto}',
     '.overland-coming-soon-image{display:block;width:100%;max-width:666px;height:auto;margin:0 auto 10px}',
     '.overland-coming-soon-text{position:relative;top:-10px;font-family:"Bebas Neue",sans-serif!important;font-size:clamp(3.3rem,9vw,5rem);line-height:1;letter-spacing:5px;color:#f5f17d;animation:overlandBlinkText 1s infinite alternate}',
+    '.overland-countdown{display:flex;justify-content:center;align-items:flex-start;gap:clamp(5px,2vw,18px);margin:-2px auto 0;padding:0 8px;color:#f5f17d;font-family:"Bebas Neue",sans-serif;font-variant-numeric:tabular-nums}',
+    '.overland-countdown-unit{display:flex;flex-direction:column;align-items:center;min-width:clamp(42px,9vw,75px);animation:overlandBlinkText 1s infinite alternate}',
+    '.overland-countdown-unit span{font-size:clamp(2.8rem,8vw,5rem);line-height:.95}',
+    '.overland-countdown-unit small{margin-top:9px;font-size:clamp(1rem,2vw,1.3rem);letter-spacing:2px;color:#f5f17d}',
+    '.overland-countdown-separator{font-size:clamp(2.8rem,7vw,4.5rem);line-height:.9;animation:overlandBlinkText 1s infinite alternate}',
     '@keyframes overlandBlinkText{0%{color:#f5f17d}100%{color:#773407}}',
-    '@media(max-width:600px){.overland-progress-section{padding:42px 16px 22px}.overland-progress-title{margin-bottom:25px}.overland-progress-info{font-size:13px;gap:10px}.overland-progress-track{height:22px}.overland-coming-soon{padding:8px 16px 56px}.overland-coming-soon-text{letter-spacing:3px}}',
-    '@media(prefers-reduced-motion:reduce){.overland-progress-title,.overland-progress-fill,.overland-progress-fill:after,.overland-coming-soon-text{animation:none!important;transition:none!important}}'
+    '@media(max-width:600px){.overland-progress-section{padding:42px 16px 22px}.overland-progress-title{margin-bottom:25px}.overland-progress-info{font-size:13px;gap:10px}.overland-progress-track{height:22px}.overland-coming-soon{padding:8px 16px 56px}.overland-coming-soon-text{letter-spacing:3px}.overland-countdown{gap:3px}.overland-countdown-unit{min-width:38px}}',
+    '@media(prefers-reduced-motion:reduce){.overland-progress-title,.overland-progress-fill,.overland-progress-fill:after,.overland-coming-soon-text,.overland-countdown-unit,.overland-countdown-separator{animation:none!important;transition:none!important}}'
   ].join('\n');
   document.head.appendChild(style);
 }
@@ -164,6 +183,44 @@ function initOverlandProgress(){
   }
   cargarDatos();
   window.setInterval(cargarDatos,60000);
+}
+
+
+function initOverlandCountdown(){
+  if(key!=='overland')return;
+
+  const title=document.getElementById('overlandCountdownTitle');
+  const countdown=document.getElementById('overlandCountdown');
+  if(!title||!countdown)return;
+
+  // 20 de diciembre de 2026 a las 21:00 UTC.
+  const endDate=Date.UTC(2026,11,20,21,0,0);
+
+  function updateCountdown(){
+    const diff=endDate-Date.now();
+
+    if(diff<=0){
+      title.textContent='¡OVERLAND HA COMENZADO!';
+      countdown.style.display='none';
+      window.clearInterval(intervalId);
+      return;
+    }
+
+    const totalSeconds=Math.floor(diff/1000);
+    const days=Math.floor(totalSeconds/86400);
+    const hours=Math.floor((totalSeconds%86400)/3600);
+    const minutes=Math.floor((totalSeconds%3600)/60);
+    const seconds=totalSeconds%60;
+    const format=value=>String(value).padStart(2,'0');
+
+    document.getElementById('overlandDays').textContent=format(days);
+    document.getElementById('overlandHours').textContent=format(hours);
+    document.getElementById('overlandMinutes').textContent=format(minutes);
+    document.getElementById('overlandSeconds').textContent=format(seconds);
+  }
+
+  updateCountdown();
+  const intervalId=window.setInterval(updateCountdown,1000);
 }
 
 
@@ -268,6 +325,6 @@ function initOverlandCarousel(){
   });
 }
 
-function render(){if(!p)return;document.title=`${p.title} — NegativeStudios`;if(!document.querySelector('link[href*="refresh.css"]')){const l=document.createElement('link');l.rel='stylesheet';l.href=asset('assets/refresh.css?v=20260930a');document.head.appendChild(l)}[['studio-wide.css','20261013c'],['action-layout.css','20261023b']].forEach(([name,version])=>{if(!document.querySelector('link[href*="'+name+'"]')){const l=document.createElement('link');l.rel='stylesheet';l.href=asset('assets/'+name+'?v='+version);document.head.appendChild(l)}});const icon=document.querySelector('link[rel="icon"]');if(icon)icon.href=href('assets/media/brand-icon.webp');document.body.insertAdjacentHTML('afterbegin',nav());const sections=key==='overland'?'':p.sections.map(s=>`<section class="nmc-section">${s.title?`<h2 class="nmc-section-title">${esc(s.title)}</h2>`:''}${s.p.map(x=>`<p>${esc(x)}</p>`).join('')}</section>`).join('');document.querySelector('#projectPage').innerHTML=`<section class="project-shell-title"><div class="container"><div class="nmc-breadcrumb"><a href="${navHref('proyectos.html')}">Proyectos</a><span>›</span><span>${esc(p.title)}</span></div><span class="eyebrow">${esc(p.label)}</span><h1 class="display nmc-title">${esc(p.title)}</h1></div></section>${media()}${overlandMarkup()}<section class="section nmc-content-wrap project-shell-content"><div class="container nmc-layout"><article class="nmc-copy">${key==='overland'?overlandContentMarkup():key==='proyecto-y'?videos()+sections:sections}${gallery()}${key==='overland'||key==='proyecto-y'?'':videos()}${links()}<section class="nmc-section nmc-source"><span class="eyebrow">Archivo original</span><p>Esta ruta conserva la página independiente que existe en el sitio original.</p><a class="btn ghost" href="${p.source}" target="_blank" rel="noreferrer">Abrir página original ↗</a></section>${comments()}</article></div></section>`;if(key==='overland'){installOverlandStyles();initOverlandProgress();initOverlandCarousel()}document.body.insertAdjacentHTML('beforeend',footer());if(!document.querySelector('script[src*="dev-runtime.js"]')){const ds=document.createElement('script');ds.src=asset('assets/dev-runtime.js?v=10');document.body.appendChild(ds)}const menu=document.querySelector('.menu-btn'),n=document.querySelector('#navLinks');menu?.addEventListener('click',()=>{n?.classList.toggle('open');menu.setAttribute('aria-expanded',n?.classList.contains('open')?'true':'false')});if(!document.querySelector('script[data-ns-account-script]')){const accountScript=document.createElement('script');accountScript.src=new URL('accounts.js?v=20261030i',SCRIPT_URL).href;accountScript.dataset.nsAccountScript='true';document.body.appendChild(accountScript);}}
+function render(){if(!p)return;document.title=`${p.title} — NegativeStudios`;if(!document.querySelector('link[href*="refresh.css"]')){const l=document.createElement('link');l.rel='stylesheet';l.href=asset('assets/refresh.css?v=20260930a');document.head.appendChild(l)}[['studio-wide.css','20261013c'],['action-layout.css','20261023b']].forEach(([name,version])=>{if(!document.querySelector('link[href*="'+name+'"]')){const l=document.createElement('link');l.rel='stylesheet';l.href=asset('assets/'+name+'?v='+version);document.head.appendChild(l)}});const icon=document.querySelector('link[rel="icon"]');if(icon)icon.href=href('assets/media/brand-icon.webp');document.body.insertAdjacentHTML('afterbegin',nav());const sections=key==='overland'?'':p.sections.map(s=>`<section class="nmc-section">${s.title?`<h2 class="nmc-section-title">${esc(s.title)}</h2>`:''}${s.p.map(x=>`<p>${esc(x)}</p>`).join('')}</section>`).join('');document.querySelector('#projectPage').innerHTML=`<section class="project-shell-title"><div class="container"><div class="nmc-breadcrumb"><a href="${navHref('proyectos.html')}">Proyectos</a><span>›</span><span>${esc(p.title)}</span></div><span class="eyebrow">${esc(p.label)}</span><h1 class="display nmc-title">${esc(p.title)}</h1></div></section>${media()}${overlandMarkup()}<section class="section nmc-content-wrap project-shell-content"><div class="container nmc-layout"><article class="nmc-copy">${key==='overland'?overlandContentMarkup():key==='proyecto-y'?videos()+sections:sections}${gallery()}${key==='overland'||key==='proyecto-y'?'':videos()}${links()}<section class="nmc-section nmc-source"><span class="eyebrow">Archivo original</span><p>Esta ruta conserva la página independiente que existe en el sitio original.</p><a class="btn ghost" href="${p.source}" target="_blank" rel="noreferrer">Abrir página original ↗</a></section>${comments()}</article></div></section>`;if(key==='overland'){installOverlandStyles();initOverlandProgress();initOverlandCarousel();initOverlandCountdown()}document.body.insertAdjacentHTML('beforeend',footer());if(!document.querySelector('script[src*="dev-runtime.js"]')){const ds=document.createElement('script');ds.src=asset('assets/dev-runtime.js?v=10');document.body.appendChild(ds)}const menu=document.querySelector('.menu-btn'),n=document.querySelector('#navLinks');menu?.addEventListener('click',()=>{n?.classList.toggle('open');menu.setAttribute('aria-expanded',n?.classList.contains('open')?'true':'false')});if(!document.querySelector('script[data-ns-account-script]')){const accountScript=document.createElement('script');accountScript.src=new URL('accounts.js?v=20261030i',SCRIPT_URL).href;accountScript.dataset.nsAccountScript='true';document.body.appendChild(accountScript);}}
 function start(){const script=document.createElement('script');const artworkUrl=new URL('project-artwork.js',SCRIPT_URL);artworkUrl.searchParams.set('v','20261012b');script.src=artworkUrl.href;script.onload=function(){Promise.resolve(window.NS_PROJECT_ARTWORK_READY).then(render)};script.onerror=render;document.head.appendChild(script)}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start()
 })();
