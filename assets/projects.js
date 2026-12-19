@@ -35,7 +35,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       'pdc-final-chapter': 'proyectos/pdc-final-chapter/index.html'
     };
 
-    const phaseOrder = ['Fase 1', 'Fase 2', 'Fase 3', 'No canon'];
+    const phaseOrder = ['Fase 3', 'Fase 2', 'Fase 1', 'No canon'];
     const orderedIds = {
       'Fase 1': ['negativemc', 'negativemc-2', 'proyecto-x', 'negativemc-ep3', 'pc-rebirth', 'proyecto-y'],
       'Fase 2': ['overland', 'parasites'],

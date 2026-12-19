@@ -300,3 +300,87 @@
     line-height:.9!important;
   }
 }
+
+/* Homepage refinements — keep both existing carousels and their behavior. */
+.home-cinematic-hero{
+  min-height:calc(94vh - 76px)!important;
+  padding:clamp(78px,10vh,124px) 0 96px!important;
+  background-color:#080b16!important;
+}
+.home-cinematic-hero:before{
+  background:
+    radial-gradient(ellipse 48rem 36rem at 72% 22%,rgba(144,101,255,.2),transparent 72%),
+    linear-gradient(90deg,rgba(5,7,18,.91) 0%,rgba(5,7,18,.76) 34%,rgba(5,7,18,.28) 70%,rgba(5,7,18,.34) 100%),
+    linear-gradient(180deg,rgba(5,7,18,.1) 0%,rgba(5,7,18,.12) 55%,#080b16 100%)!important;
+}
+.home-cinematic-hero:after{background:linear-gradient(180deg,transparent,#080b16)!important}
+.home-hero-overlay{
+  background-image:
+    linear-gradient(rgba(167,139,250,.018) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(167,139,250,.018) 1px,transparent 1px)!important;
+  background-size:68px 68px!important;
+}
+.home-cinematic-hero .hero-copy{max-width:850px!important;text-align:left!important}
+.home-cinematic-hero .display{
+  max-width:850px!important;
+  font-size:clamp(3.4rem,7.7vw,7.6rem)!important;
+  line-height:.93!important;
+  letter-spacing:-.07em!important;
+  text-wrap:balance;
+}
+.home-cinematic-hero .hero-copy .lead{
+  max-width:670px!important;
+  margin-top:26px!important;
+  color:#e1e4f4!important;
+  font-size:clamp(1rem,1.35vw,1.14rem)!important;
+  line-height:1.75!important;
+}
+.home-cinematic-hero .eyebrow{color:#c3b3ff!important}
+.home-cinematic-hero .hero-actions{margin-top:34px!important;justify-content:flex-start!important}
+.home-cinematic-hero .hero-actions .btn.primary{background:linear-gradient(115deg,#9065ff,#527bff)!important;color:#fff!important;border-color:rgba(180,155,255,.65)!important}
+.home-after-hero{border-color:rgba(167,139,250,.15)!important}
+.home-presentation{padding-top:96px!important;padding-bottom:104px!important}
+.home-presentation-video-frame{
+  border:1px solid rgba(167,139,250,.22)!important;
+  border-radius:22px!important;
+  box-shadow:0 24px 72px rgba(0,0,0,.34),0 0 44px rgba(144,101,255,.08)!important;
+}
+.home-presentation-copy .title{line-height:1.02!important}
+.home-projects-showcase{padding-top:100px!important;padding-bottom:110px!important}
+.home-projects-heading{margin-bottom:40px!important}
+.home-project-slide{
+  border:1px solid rgba(167,139,250,.2)!important;
+  border-radius:24px!important;
+  overflow:hidden!important;
+}
+.home-project-content{padding:clamp(22px,4vw,42px)!important}
+.home-project-content h3{font-family:Sora,Inter,sans-serif!important;letter-spacing:-.045em!important}
+.home-project-link{color:#c9baff!important}
+.home-project-arrow{
+  border:1px solid rgba(167,139,250,.38)!important;
+  border-radius:14px!important;
+  background:rgba(9,12,27,.76)!important;
+  backdrop-filter:blur(12px)!important;
+}
+.home-project-dots button{border-radius:999px!important}
+.home-project-dots button.is-active{background:linear-gradient(90deg,#9065ff,#527bff)!important}
+.home-ideas-heading .eyebrow{color:#c3b3ff!important}
+@media(max-width:920px){
+  .home-cinematic-hero{min-height:calc(89svh - 70px)!important;padding:76px 0 82px!important}
+  .home-cinematic-hero:before{
+    background:
+      radial-gradient(ellipse 38rem 30rem at 76% 18%,rgba(144,101,255,.17),transparent 72%),
+      linear-gradient(90deg,rgba(5,7,18,.83),rgba(5,7,18,.43)),
+      linear-gradient(180deg,rgba(5,7,18,.08),#080b16 100%)!important;
+  }
+  .home-presentation{padding-top:72px!important;padding-bottom:78px!important}
+}
+@media(max-width:620px){
+  .home-cinematic-hero{min-height:calc(88svh - 70px)!important;padding:64px 0 72px!important}
+  .home-cinematic-hero .display{font-size:clamp(3rem,13vw,4.8rem)!important;line-height:.96!important}
+  .home-cinematic-hero .hero-copy .lead{font-size:.96rem!important;line-height:1.65!important}
+  .home-cinematic-hero .hero-actions .btn{flex:1 1 180px}
+  .home-presentation{padding-top:58px!important;padding-bottom:66px!important}
+  .home-projects-showcase{padding-top:76px!important;padding-bottom:82px!important}
+  .home-project-slide{border-radius:18px!important}
+}
