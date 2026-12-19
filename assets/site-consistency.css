@@ -272,7 +272,11 @@ h1,h2,h3,h4,.display,.title,.nmc-title,.project-detail-heading,.project-detail-d
 .project-detail-content>.nmc-source,.project-detail-content>.archive-source{order:5!important}
 .project-detail-content>#projectComments{order:6!important}
 .project-detail-content>.project-comments{order:6!important}
-.project-detail-content>#projectVideos,.project-detail-content>#projectVisuals{width:100%!important;min-width:0!important}
+.project-detail-content>#projectVideos,.project-detail-content>#projectVisuals,.project-detail-content>#projectTeasers{width:100%!important;min-width:0!important}
+.project-detail-content>#projectTeasers{order:4!important}
+.project-detail-content>.project-links-section{order:5!important}
+.project-detail-content>.nmc-source,.project-detail-content>.archive-source{order:6!important}
+.project-detail-content>#projectComments,.project-detail-content>.project-comments{order:7!important}
 .project-video-collection{width:100%!important;min-width:0!important;margin-top:54px!important}
 .project-video-group{margin:0 0 42px!important}
 .project-video-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px!important}
