@@ -343,7 +343,6 @@ html[data-ns-project-theme="negative-mc"]{--ns-project-accent:#9065ff;--ns-proje
 html[data-ns-project-theme="proyecto-y"]{--ns-project-accent:#f0c943;--ns-project-accent-soft:rgba(240,201,67,.22);--ns-project-accent-alt:#fff0a6}
 html[data-ns-project-theme="proyecto-x"]{--ns-project-accent:#62d9b0;--ns-project-accent-soft:rgba(98,217,176,.22);--ns-project-accent-alt:#b4f5df}
 html[data-ns-project-theme="negative-awards"]{--ns-project-accent:#a985ff;--ns-project-accent-soft:rgba(169,133,255,.24);--ns-project-accent-alt:#d7ad55}
-html[data-ns-project-theme]{--ns-project-accent-soft:var(--ns-project-accent-soft)}
 html[data-ns-project-theme] .eyebrow,
 html[data-ns-project-theme] .nmc-arrow,
 html[data-ns-project-theme] .project-sidebar a{color:var(--ns-project-accent)!important}
@@ -398,7 +397,12 @@ html[data-ns-project-theme] .project-media-frame{border-color:var(--ns-project-a
 
 /* Respect reduced-motion preferences without changing any timed systems. */
 @media(prefers-reduced-motion:reduce){
-  *,*:before,*:after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
+  .home-slide,.home-project-slide,.card,.service,.btn,.nav-links a,
+  .footer-social-icons a,.project-gallery-card img{
+    transition-duration:.01ms!important;
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+  }
 }
 @media(max-width:920px){
   .nav-links{
