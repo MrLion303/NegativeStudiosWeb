@@ -369,7 +369,7 @@ function render(){
   if(!document.querySelector('link[href*="refresh.css"]')){
     const l=document.createElement('link');l.rel='stylesheet';l.href=asset('assets/refresh.css?v=20260930a');document.head.appendChild(l);
   }
-  [['studio-wide.css','20261218-rework'],['action-layout.css','20261023b']].forEach(([name,version])=>{
+  [['studio-wide.css','20261219-square-buttons'],['action-layout.css','20261023b']].forEach(([name,version])=>{
     if(!document.querySelector('link[href*="'+name+'"]')){const l=document.createElement('link');l.rel='stylesheet';l.href=asset('assets/'+name+'?v='+version);document.head.appendChild(l);}
   });
   const icon=document.querySelector('link[rel="icon"]');if(icon)icon.href=href('assets/media/brand-icon.webp');
@@ -383,5 +383,5 @@ function render(){
   const menu=document.querySelector('.menu-btn'),n=document.querySelector('#navLinks');menu?.addEventListener('click',()=>{n?.classList.toggle('open');menu.setAttribute('aria-expanded',n?.classList.contains('open')?'true':'false');});
   if(!document.querySelector('script[data-ns-account-script]')){const accountScript=document.createElement('script');accountScript.src=new URL('accounts.js?v=20261030i',SCRIPT_URL).href;accountScript.dataset.nsAccountScript='true';document.body.appendChild(accountScript);}
 }
-function start(){const script=document.createElement('script');const artworkUrl=new URL('project-artwork.js',SCRIPT_URL);artworkUrl.searchParams.set('v','20261218-rework');script.src=artworkUrl.href;script.onload=function(){Promise.resolve(window.NS_PROJECT_ARTWORK_READY).then(render)};script.onerror=render;document.head.appendChild(script)}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start()
+function start(){const script=document.createElement('script');const artworkUrl=new URL('project-artwork.js',SCRIPT_URL);artworkUrl.searchParams.set('v','20261219-square-buttons');script.src=artworkUrl.href;script.onload=function(){Promise.resolve(window.NS_PROJECT_ARTWORK_READY).then(render)};script.onerror=render;document.head.appendChild(script)}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start()
 })();

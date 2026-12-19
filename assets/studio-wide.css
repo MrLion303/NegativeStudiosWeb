@@ -767,3 +767,27 @@ html:has(#nmcPage) .project-gallery-card{border-top-color:#9065ff!important}
 .project-card[data-project-id="negativemc"],.project-card[data-project-id="negativemc-2"],.project-card[data-project-id="negativemc-ep3"]{--ns-card-accent:#9065ff}
 .project-card[data-project-id="proyecto-x"]{--ns-card-accent:#62d9b0}
 .project-card[data-project-id="negative-awards"]{--ns-card-accent:#d7ad55}
+
+
+/* Square action controls: this final layer overrides legacy rounded button styles. */
+button,
+button[class],
+input[type="button"],
+input[type="submit"],
+input[type="reset"],
+[role="button"],
+.btn,
+.nav-links a,
+.nav-cta,
+.nav-download,
+.client-download,
+.client-btn,
+.nav-social,
+.filter,
+.account-submit,
+.account-google-button,
+.community-button,
+.community-button--primary,
+.community-tool {
+  border-radius: 0 !important;
+}

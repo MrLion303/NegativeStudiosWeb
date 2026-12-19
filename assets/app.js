@@ -1,8 +1,8 @@
 document.addEventListener('DOMContentLoaded',()=>{
   document.documentElement.classList.remove('ns-loading');document.documentElement.classList.add('ns-ready');if(!document.querySelector('script[src*="dev-runtime.js"]')){const ds=document.createElement('script');ds.src='assets/dev-runtime.js?v=9';document.head.appendChild(ds)}
   const appScript=document.querySelector('script[src*="assets/app.js"]');if(!document.querySelector('script[data-ns-tab-resume]')){const resumeScript=document.createElement('script');resumeScript.src=new URL('tab-resume.js?v=20261020a',appScript?.src||location.href).href;resumeScript.dataset.nsTabResume='true';document.head.appendChild(resumeScript)}const actionLayout=document.createElement('link');actionLayout.rel='stylesheet';actionLayout.href=new URL('action-layout.css?v=20261023b',appScript?.src||location.href).href;document.head.appendChild(actionLayout);
-  const VERSION='20261218-rework';
-  const projectArtworkReady=window.NS_PROJECT_ARTWORK_READY||new Promise(resolve=>{const script=document.createElement('script');script.src='assets/project-artwork.js?v=20261218-rework';script.onload=()=>Promise.resolve(window.NS_PROJECT_ARTWORK_READY).then(resolve);script.onerror=resolve;document.head.appendChild(script)});
+  const VERSION='20261219-square-buttons';
+  const projectArtworkReady=window.NS_PROJECT_ARTWORK_READY||new Promise(resolve=>{const script=document.createElement('script');script.src='assets/project-artwork.js?v=20261219-square-buttons';script.onload=()=>Promise.resolve(window.NS_PROJECT_ARTWORK_READY).then(resolve);script.onerror=resolve;document.head.appendChild(script)});
   const icon=document.querySelector('link[rel="icon"]');if(icon)icon.href='assets/media/brand-icon.webp';
   if(!document.querySelector('link[href^="assets/extras.css"]')){const s=document.createElement('link');s.rel='stylesheet';s.href=`assets/extras.css?v=${VERSION}`;document.head.appendChild(s)}
   if(!document.querySelector('link[href*="refresh.css"]')){const s=document.createElement('link');s.rel='stylesheet';s.href=`assets/refresh.css?v=${VERSION}`;document.head.appendChild(s)}
