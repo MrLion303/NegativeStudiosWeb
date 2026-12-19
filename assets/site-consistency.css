@@ -682,7 +682,7 @@ h1,h2,h3,h4,.display,.title,.nmc-title,.project-detail-heading,.project-detail-d
 .project-overview-block>.nmc-section{
   position:relative!important;
   padding:clamp(22px,3.5vw,42px)!important;
-  margin:0 0:0!important;
+  margin:0!important;
   margin-bottom:22px!important;
   border:1px solid rgba(129,193,255,.15)!important;
   border-left:2px solid var(--ns-project-accent,#8d79ff)!important;

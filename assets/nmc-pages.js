@@ -137,6 +137,7 @@ function initNmcGalleryViewer(){
 function main(){
   if(!p)return;
   document.title=`${p.title} — NegativeStudios`;
+  if(!document.querySelector('link[data-ns-title-rail-fix]')){const style=document.createElement('link');style.rel='stylesheet';style.href='/assets/site-consistency.css?v=20261219-title-rail-fix';style.dataset.nsTitleRailFix='true';document.head.appendChild(style);}
   document.body.insertAdjacentHTML('afterbegin',nav());
   const sections=p.sections.map((s,index)=>`<section class="nmc-section project-story-section" id="nmc-section-${index+1}">${s.title?`<span class="project-section-number">${String(index+1).padStart(2,'0')}</span><h2 class="nmc-section-title">${esc(s.title)}</h2>`:''}${s.p.map(x=>`<p>${esc(x)}</p>`).join('')}</section>`).join('');
   document.querySelector('#nmcPage').innerHTML=nmcDetailHero()+`<section class="section nmc-content-wrap"><div class="container nmc-layout nmc-rework-layout"><aside class="nmc-detail-rail">${nmcOutline()}${sidebarComments()}</aside><article class="nmc-copy project-detail-content"><div id="projectOverview" class="project-overview-block">${sections}</div>${videos()}${gallery()}${children()}${teaserVideos()}<section class="nmc-section nmc-source"><span class="eyebrow">Archivo original</span><p>Consulta la referencia de esta página en el archivo histórico del proyecto.</p><a class="btn ghost" href="${p.source}" target="_blank" rel="noreferrer">Abrir página original ↗</a></section>${comments()}</article></div></section>`;

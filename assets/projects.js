@@ -1,4 +1,11 @@
 document.addEventListener('DOMContentLoaded', async () => {
+  if (!document.querySelector('link[data-ns-title-rail-fix]')) {
+    const style = document.createElement('link');
+    style.rel = 'stylesheet';
+    style.href = 'assets/site-consistency.css?v=20261219-title-rail-fix';
+    style.dataset.nsTitleRailFix = 'true';
+    document.head.appendChild(style);
+  }
   const container = document.querySelector('#projectGrid');
   if (!container) return;
   try {
