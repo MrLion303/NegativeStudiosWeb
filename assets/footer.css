@@ -97,8 +97,14 @@
 }
 
 
-/* Los archivos de marca se reservan para usos de identidad; no se muestran como decoración. */
-.brand img,.ns-footer-brand img{display:none!important}
+/* El isologo tiene un uso de identidad reservado en el footer. */
+.brand img{display:none!important}
 .brand{gap:0!important}
-.ns-footer-brand{gap:0!important}
+.ns-footer-brand{display:flex!important;align-items:center!important;gap:14px!important;min-width:0!important}
+.ns-footer-brand img{display:block!important;flex:0 0 64px!important;width:64px!important;height:64px!important;max-width:64px!important;object-fit:contain!important}
 .ns-footer-brand span{display:block!important;font-size:1.85rem!important;line-height:.9!important;letter-spacing:.035em!important}
+@media(max-width:620px){
+  .ns-footer-brand{gap:11px!important}
+  .ns-footer-brand img{flex-basis:58px!important;width:58px!important;height:58px!important}
+  .ns-footer-brand span{font-size:1.62rem!important}
+}
