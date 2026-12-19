@@ -17,6 +17,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 
   const project=window.NS_DATA?.projects?.find(item=>item.id===id);
   const original=window.NS_ORIGINAL_CONTENT?.[id];
+  if(window.NS_DATA?.projects?.some(item=>item.id===id&&item.hidden)){location.replace('proyectos.html');return;}
   const set=(selector,value)=>{const el=document.querySelector(selector);if(el)el.textContent=value||'—'};
 
   if(!project){

@@ -1,4 +1,4 @@
-@import url("/assets/site-consistency.css?v=20261219-uniform-project-cards");
+@import url("/assets/site-consistency.css?v=20261219-asset-curation");
 /* NegativeStudios — shared footer */
 .ns-site-footer{
   margin-top:96px;
@@ -95,3 +95,10 @@
   .ns-footer-main{grid-template-columns:1fr!important}
   .ns-footer-brand{grid-column:auto!important}
 }
+
+
+/* Los archivos de marca se reservan para usos de identidad; no se muestran como decoración. */
+.brand img,.ns-footer-brand img{display:none!important}
+.brand{gap:0!important}
+.ns-footer-brand{gap:0!important}
+.ns-footer-brand span{display:block!important;font-size:1.85rem!important;line-height:.9!important;letter-spacing:.035em!important}

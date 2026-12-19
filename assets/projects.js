@@ -39,13 +39,12 @@ document.addEventListener('DOMContentLoaded', async () => {
       permamuerte: 'proyectos/permamuerte/index.html',
       'pdc-final-chapter': 'proyectos/pdc-final-chapter/index.html'
     };
-    const phaseOrder = ['Fase 3', 'Fase 2', 'Fase 1', 'No canon'];
+    const phaseOrder = ['Fase 2', 'Fase 1', 'No canon'];
     const orderedIds = {
       'Fase 1': ['negativemc', 'negativemc-2', 'proyecto-x', 'negativemc-ep3', 'pc-rebirth', 'proyecto-y'],
       'Fase 2': ['overland', 'parasites'],
-      'Fase 3': ['caos-games']
     };
-    const projects = window.NS_DATA.projects.filter(project => project && project.id);
+    const projects = window.NS_DATA.projects.filter(project => project && project.id && !project.hidden);
     const projectById = new Map(projects.map(project => [project.id, project]));
     const used = new Set();
     const grouped = new Map(phaseOrder.map(phase => [phase, []]));

@@ -706,3 +706,9 @@ h1,h2,h3,h4,.display,.title,.nmc-title,.project-detail-heading,.project-detail-d
   .project-outline>a{min-height:39px!important}
   .project-overview-block>.project-story-section,.project-overview-block>.nmc-section{padding:21px!important}
 }
+
+
+/* Curaduría de identidad visual: sin duplicar el isotipo transparente junto al nombre escrito. */
+.brand img,.ns-footer-brand img{display:none!important}
+.brand{gap:0!important}
+.ns-footer-brand{gap:0!important}

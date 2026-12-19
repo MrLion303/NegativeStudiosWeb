@@ -1,18 +1,17 @@
 document.addEventListener('DOMContentLoaded',()=>{
   document.documentElement.classList.remove('ns-loading');document.documentElement.classList.add('ns-ready');if(!document.querySelector('script[src*="dev-runtime.js"]')){const ds=document.createElement('script');ds.src='assets/dev-runtime.js?v=9';document.head.appendChild(ds)}
   const appScript=document.querySelector('script[src*="assets/app.js"]');if(!document.querySelector('script[data-ns-tab-resume]')){const resumeScript=document.createElement('script');resumeScript.src=new URL('tab-resume.js?v=20261020a',appScript?.src||location.href).href;resumeScript.dataset.nsTabResume='true';document.head.appendChild(resumeScript)}const actionLayout=document.createElement('link');actionLayout.rel='stylesheet';actionLayout.href=new URL('action-layout.css?v=20261023b',appScript?.src||location.href).href;document.head.appendChild(actionLayout);
-  const VERSION='20261219-interior-hierarchy';
+  const VERSION='20261219-asset-curation';
   const projectArtworkReady=window.NS_PROJECT_ARTWORK_READY||new Promise(resolve=>{const script=document.createElement('script');script.src='assets/project-artwork.js?v=20261219-interior-hierarchy';script.onload=()=>Promise.resolve(window.NS_PROJECT_ARTWORK_READY).then(resolve);script.onerror=resolve;document.head.appendChild(script)});
   const icon=document.querySelector('link[rel="icon"]');if(icon)icon.href='assets/media/brand-icon.webp';
   if(!document.querySelector('link[href^="assets/extras.css"]')){const s=document.createElement('link');s.rel='stylesheet';s.href=`assets/extras.css?v=${VERSION}`;document.head.appendChild(s)}
   if(!document.querySelector('link[href*="refresh.css"]')){const s=document.createElement('link');s.rel='stylesheet';s.href=`assets/refresh.css?v=${VERSION}`;document.head.appendChild(s)}
   if(!document.querySelector('link[href*="studio-wide.css"]')){const s=document.createElement('link');s.rel='stylesheet';s.href=`assets/studio-wide.css?v=${VERSION}`;document.head.appendChild(s)}
-  document.querySelectorAll('.brand img').forEach(img=>{img.src='assets/media/brand-logo.webp';img.alt='NegativeStudios'});
 
   const footerHTML=()=>`<footer class="ns-site-footer">
   <div class="ns-footer-shell">
     <div class="ns-footer-main">
-      <a class="ns-footer-brand" href="/index.html" aria-label="NegativeStudios, inicio"><img src="/assets/media/brand-logo.webp" alt=""><span><b>NEGATIVE</b><br>STUDIOS<sup>®</sup></span></a>
+      <a class="ns-footer-brand" href="/index.html" aria-label="NegativeStudios, inicio"><span><b>NEGATIVE</b><br>STUDIOS<sup>®</sup></span></a>
       <div class="ns-footer-column"><h4>NOSOTROS</h4><a href="/acerca.html">Sobre nosotros</a><a href="/colaboradores.html">Colaboradores</a><a href="/contacto.html">Contacto</a></div>
       <div class="ns-footer-column"><h4>LEGAL</h4><a href="/legal.html#terminos">Términos &amp;<br>Condiciones</a><a href="/legal.html#privacidad">Política de<br>Privacidad</a></div>
       <div class="ns-footer-column"><h4>COMMUNITY</h4><a href="https://discord.gg/nKxBA7qzAU" target="_blank" rel="noreferrer">Discord</a></div>
