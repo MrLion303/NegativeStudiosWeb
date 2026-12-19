@@ -59,7 +59,7 @@
   }
 
   function ensureStyles() {
-    const href = new URL('assets/account.css?v=20261029b', SITE_ROOT).href;
+    const href = new URL('assets/account.css?v=20261219-experience-rework', SITE_ROOT).href;
     if (!$$('link[rel="stylesheet"]').some(link => link.href === href)) {
       const link = document.createElement('link');
       link.rel = 'stylesheet';
@@ -117,7 +117,7 @@
       navLink.dataset.nsAccountLink = 'true';
       const label = document.createElement('span');
       label.className = 'client-download-label';
-      label.textContent = 'Registrar / Iniciar sesión';
+      label.textContent = 'Cuenta';
       navLink.appendChild(label);
       actions.appendChild(navLink);
     }
@@ -139,7 +139,7 @@
     if (!user) {
       const label = document.createElement('span');
       label.className = 'client-download-label';
-      label.textContent = 'Registrar / Iniciar sesión';
+      label.textContent = 'Cuenta';
       navLink.appendChild(label);
       navLink.setAttribute('aria-label', 'Registrar / Iniciar sesión');
       navLink.title = 'Registrar / Iniciar sesión';

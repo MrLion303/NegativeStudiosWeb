@@ -18,20 +18,86 @@ const socials=[['YouTube','https://www.youtube.com/@NegativeStudios_','youtube']
 function footer(){return `<footer class="footer banned-footer"><div class="container banned-footer-inner"><div class="banned-footer-top"><a class="footer-wordmark" href="${navHref('index.html')}"><img src="${href('assets/media/brand-logo.webp')}" alt="NegativeStudios"><span><b>NEGATIVE</b><br>STUDIOS<sup>®</sup></span></a><div class="footer-column"><h4>NOSOTROS</h4><a href="${navHref('acerca.html')}">Sobre nosotros</a><a href="${navHref('colaboradores.html')}">Colaboradores</a><a href="${navHref('contacto.html')}">Contacto</a></div><div class="footer-column"><h4>LEGAL</h4><a href="${navHref('legal.html#terminos')}">Términos &amp;<br>Condiciones</a><a href="${navHref('legal.html#privacidad')}">Política de<br>Privacidad</a></div><div class="footer-column"><h4>COMMUNITY</h4><a href="https://discord.gg/nKxBA7qzAU" target="_blank" rel="noreferrer">Discord</a></div></div><div class="banned-footer-divider"></div><div class="banned-footer-bottom"><p>© Todos los derechos reservados. <a href="${navHref('index.html')}">NegativeStudios</a>. Vigente desde 2022.</p><div class="footer-social-icons">${socials.map(([name,url,slug])=>`<a href="${url}" target="_blank" rel="noreferrer" title="${name}" aria-label="${name}"><img src="https://cdn.simpleicons.org/${slug}/ffffff" alt="" loading="lazy"></a>`).join('')}</div></div></div></footer>`}
 
 function crumbs(){let parts=[`<a href="${href('proyectos.html')}">Proyectos</a>`,`<a href="${href('proyectos/negativemc-episodio-3/')}">NegativeMC Episodio 3</a>`]; if(key==='main') return parts.slice(0,1).join('<span>›</span>'); if(p.parentTitle&&p.parentTitle!=='NegativeMC Episodio 3')parts.push(`<a href="../">${esc(p.parentTitle)}</a>`); parts.push(`<span>${esc(p.title)}</span>`); return parts.join('<span>›</span>')}
-function videos(){if(!p.videos?.length)return '';return `<section class="nmc-section project-videos-section" id="projectVideos"><div class="project-block-heading"><span class="eyebrow">Piezas audiovisuales</span><h2 class="nmc-section-title">Tráilers, teasers y eventos.</h2></div><div class="video-grid">${p.videos.map(([id,t],index)=>`<article class="video-card"><div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}" title="${esc(t)}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><div class="video-label"><span>${String(index+1).padStart(2,'0')}</span>${esc(t)}</div></article>`).join('')}</div></section>`}
-function gallery(){if(!p.gallery?.length)return '';return `<section class="nmc-section project-gallery-section" id="projectGallery"><div class="project-block-heading"><span class="eyebrow">Archivo visual</span><h2 class="nmc-section-title">Imágenes de la temporada.</h2><p>Mapas, portadas, personajes y material promocional.</p></div><div class="project-gallery">${p.gallery.map(([src,caption],index)=>`<figure class="project-gallery-card"><img src="${href(src)}" alt="${esc(caption)}" loading="lazy" decoding="async"><figcaption><span>${String(index+1).padStart(2,'0')}</span>${esc(caption)}</figcaption></figure>`).join('')}</div></section>`}
+function getNmcVideoGroups(){
+  const groups=new Map();
+  (p.videos||[]).forEach(item=>{
+    const title=item[1]||'',lower=title.toLowerCase();
+    let key='special',name='CONTENIDO ESPECIAL',description='Material audiovisual conservado en el archivo.';
+    if(/teaser|adelanto/.test(lower)){key='teasers';name='TEASERS';description='Avances publicados antes de cada etapa o evento.'}
+    else if(/tráiler|trailer|gameplay/.test(lower)){key='trailers';name='TRÁILERES';description='Presentaciones y avances oficiales.'}
+    else if(/evento|gala|final|operación|invasión/.test(lower)){key='events';name='EVENTOS EN VIVO';description='Registros de eventos y momentos importantes.'}
+    else if(/historia|lore|audio/.test(lower)){key='story';name='ARCHIVO DE HISTORIA';description='Piezas que documentan la narrativa de la temporada.'}
+    if(!groups.has(key))groups.set(key,{title:name,description,items:[]});
+    groups.get(key).items.push(item);
+  });
+  return Array.from(groups.values());
+}
+function videos(){
+  const groups=getNmcVideoGroups();
+  if(!groups.length)return '';
+  let index=0;
+  return '<section class="project-video-collection nmc-video-collection" id="projectVideos"><header class="project-video-main-heading"><span class="eyebrow">ARCHIVO AUDIOVISUAL</span><h2>Contenido en video</h2><p>Tráilers, adelantos y registros separados por tipo de contenido.</p></header>'+groups.map((group,groupIndex)=>'<section class="project-video-group"><header class="project-video-heading"><span>'+String(groupIndex+1).padStart(2,'0')+' / NEGATIVEMC</span><h3>'+esc(group.title)+'</h3><p>'+esc(group.description)+'</p></header><div class="project-video-grid">'+group.items.map(([id,title])=>{index++;return '<article class="project-video-card"><div class="project-video-frame"><iframe src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'" title="'+esc(title)+'" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><div class="project-video-label"><span>'+String(index).padStart(2,'0')+'</span><strong>'+esc(title)+'</strong></div></article>'}).join('')+'</div></section>').join('')+'</section>';
+}
+function getNmcVisualGroups(){
+  const groups=new Map();
+  (p.gallery||[]).forEach(item=>{
+    const src=item[0]||'',caption=item[1]||'',lower=(src+' '+caption).toLowerCase();
+    let key='resources',title='RECURSOS DE LA TEMPORADA',description='Material que documenta el contenido de esta etapa.';
+    if(/mapa.*con[_ -]?nombres|con[_ -]?nombres.*mapa/.test(lower)){key='named-maps';title='MAPAS CON NOMBRES';description='Versiones del mapa con las ubicaciones y zonas identificadas.'}
+    else if(/mapa/.test(lower)){key='maps';title='MAPAS DE LA TEMPORADA';description='Evolución del mapa y sus distintas versiones.'}
+    else if(/teaser/.test(lower)){key='teasers';title='TEASERS';description='Adelantos visuales publicados para esta temporada.'}
+    else if(/colaborac/.test(lower)){key='collabs';title='COLABORACIONES';description='Participaciones y colaboraciones de la temporada.'}
+    else if(/pase_de_batalla|pase de batalla/.test(lower)){key='battlepass';title='PASE DE BATALLA';description='Contenido y recompensas del pase de temporada.'}
+    else if(/items_promocionales|icon_serie|promocional|miniatura|categorias|fondo|principal|logo/.test(lower)){key='identity';title='IDENTIDAD Y CONTENIDO PROMOCIONAL';description='Portadas, identidad y material promocional.'}
+    if(!groups.has(key))groups.set(key,{title,description,items:[]});
+    groups.get(key).items.push(item);
+  });
+  return Array.from(groups.values());
+}
+function gallery(){
+  const groups=getNmcVisualGroups();
+  if(!groups.length)return '';
+  return '<section class="project-visual-collection nmc-visual-collection" id="projectVisuals" aria-label="Mapas e imágenes de la temporada">'+groups.map((group,groupIndex)=>{
+    const items=group.items;
+    const isCarousel=group.title==='TEASERS'&&items.length>1;
+    const card=(item,index)=>'<figure class="project-visual-card"><div class="project-visual-frame"><img src="'+href(item[0])+'" alt="'+esc(item[1]||'Recurso visual')+'" loading="lazy" decoding="async"></div><figcaption><span>'+String(index+1).padStart(2,'0')+'</span>'+esc(item[1]||'Recurso visual')+'</figcaption></figure>';
+    const content=isCarousel
+      ? '<div class="project-visual-carousel" data-project-media-carousel tabindex="0"><div class="project-visual-viewport"><div class="project-visual-track" data-project-media-track>'+items.map((item,index)=>'<figure class="project-visual-slide"><div class="project-visual-frame"><img src="'+href(item[0])+'" alt="'+esc(item[1]||'Teaser')+'" loading="lazy" decoding="async"></div><figcaption><span>'+String(index+1).padStart(2,'0')+'</span>'+esc(item[1]||'Teaser')+'</figcaption></figure>').join('')+'</div></div><div class="project-visual-controls"><button type="button" data-project-media-prev aria-label="Imagen anterior">‹</button><div class="project-visual-dots">'+items.map((_,index)=>'<button type="button" data-project-media-dot="'+index+'" aria-label="Ir a la imagen '+(index+1)+'"></button>').join('')+'</div><button type="button" data-project-media-next aria-label="Imagen siguiente">›</button></div></div>'
+      : '<div class="project-visual-grid">'+items.map(card).join('')+'</div>';
+    return '<section class="project-visual-group" id="nmc-visual-'+(groupIndex+1)+'"><header class="project-visual-heading"><span class="eyebrow">TEMPORADA / '+String(groupIndex+1).padStart(2,'0')+'</span><h2>'+esc(group.title)+'</h2><p>'+esc(group.description)+'</p></header>'+content+'</section>';
+  }).join('')+'</section>';
+}
 function children(){if(!p.children?.length)return '';return `<section class="nmc-section nmc-children-section" id="projectSeasons"><div class="project-block-heading"><span class="eyebrow">Continuidad</span><h2 class="nmc-section-title">Explora las temporadas.</h2><p>Avanza por cada etapa del episodio y consulta sus eventos y páginas especiales.</p></div><div class="nmc-child-grid">${p.children.map(([t,u,d],index)=>`<a class="nmc-child" href="${u}"><span class="nmc-child-index">${String(index+1).padStart(2,'0')}</span><span class="pill">${esc(d)}</span><h3>${esc(t)}</h3><span class="nmc-arrow">Explorar temporada ↗</span></a>`).join('')}</div></section>`}
 function comments(){return `<section id="projectComments" class="project-comments nmc-section" data-project-comments data-project-slug="${key==='main'?'negativemc-episodio-3':'negativemc-'+key}"><div class="project-comments-heading"><div><span class="eyebrow">Comunidad</span><h2>Comentarios del proyecto</h2></div><span class="project-comments-count" data-project-comments-count>0 comentarios</span></div><div class="project-comments-compose" data-project-comments-compose></div><div class="account-message" id="projectCommentsMessage" hidden role="status" aria-live="polite"></div><div class="project-comments-feed" data-project-comments-feed><p class="project-comment-empty">Los comentarios aparecerán aquí.</p></div></section>`}
 function sidebarComments(){return `<section class="project-sidebar-comments" data-project-sidebar-comments data-project-slug="${key==='main'?'negativemc-episodio-3':'negativemc-'+key}"><div class="project-sidebar-comments-heading"><span class="eyebrow">Comunidad</span><h2>Comentarios</h2><span class="project-sidebar-comments-total"><b data-project-sidebar-count>0</b> en total</span></div><div class="project-sidebar-comments-feed" data-project-sidebar-feed><p class="project-sidebar-comments-empty">Cargando comentarios…</p></div><a class="project-sidebar-comments-link" href="#projectComments">Ver todos los comentarios <span aria-hidden="true">→</span></a></section>`}
 
-function nmcDetailHero(){const opening=(p.sections||[]).flatMap(s=>s.p||[]).find(Boolean)||'Explora esta parte del archivo de NegativeMC Episodio 3.';const intro=opening.length>220?opening.slice(0,217).trimEnd()+'…':opening;const cover=p.cover?`<figure class="nmc-detail-art"><img src="${href(p.cover)}" alt="Arte de ${esc(p.title)}" fetchpriority="high"><figcaption>NEGATIVE MC / ${esc(p.title.toUpperCase())}</figcaption></figure>`:'';return `<section class="nmc-hero nmc-detail-hero"><div class="container nmc-detail-hero-grid"><div class="nmc-detail-copy"><div class="nmc-breadcrumb">${crumbs()}</div><span class="eyebrow">${esc(p.label)}</span><h1 class="display nmc-title">${esc(p.title)}</h1><p class="nmc-detail-deck">${esc(intro)}</p><div class="project-detail-actions"><a class="btn primary" href="#projectOverview">Explorar contenido ↓</a><a class="btn ghost" href="${p.videos?.length?'#projectVideos':p.children?.length?'#projectSeasons':'#projectGallery'}">${p.videos?.length?'Ver videos':p.children?.length?'Ver temporadas':'Ver galería'} ↗</a></div></div>${cover}</div></section>`}
-function nmcOutline(){const items=[['Historia y detalles','#projectOverview']];if(p.children?.length)items.push(['Temporadas / páginas','#projectSeasons']);if(p.gallery?.length)items.push(['Galería','#projectGallery']);if(p.videos?.length)items.push(['Videos oficiales','#projectVideos']);items.push(['Comentarios','#projectComments']);return `<nav class="project-outline"><span class="eyebrow">NEGATIVE MC / ARCHIVE</span><h3>En esta página</h3>${items.map(([label,target],i)=>`<a href="${target}"><span>${String(i+1).padStart(2,'0')}</span>${label}</a>`).join('')}</nav>`}
+function nmcDetailHero(){const opening=(p.sections||[]).flatMap(s=>s.p||[]).find(Boolean)||'Explora esta parte del archivo de NegativeMC Episodio 3.';const intro=opening.length>220?opening.slice(0,217).trimEnd()+'…':opening;const cover=p.cover?`<figure class="nmc-detail-art"><img src="${href(p.cover)}" alt="Arte de ${esc(p.title)}" fetchpriority="high"><figcaption>NEGATIVE MC / ${esc(p.title.toUpperCase())}</figcaption></figure>`:'';return `<section class="nmc-hero nmc-detail-hero"><div class="container nmc-detail-hero-grid"><div class="nmc-detail-copy"><div class="nmc-breadcrumb">${crumbs()}</div><span class="eyebrow">${esc(p.label)}</span><h1 class="display nmc-title">${esc(p.title)}</h1><p class="nmc-detail-deck">${esc(intro)}</p><div class="project-detail-actions"><a class="btn primary" href="#projectOverview">Explorar contenido ↓</a><a class="btn ghost" href="${p.videos?.length?'#projectVideos':p.children?.length?'#projectSeasons':'#projectVisuals'}">${p.videos?.length?'Ver videos y eventos':p.children?.length?'Ver temporadas':'Ver imágenes'} ↗</a></div></div>${cover}</div></section>`}
+function nmcOutline(){const items=[['Historia y detalles','#projectOverview']];if(p.children?.length)items.push(['Temporadas / páginas','#projectSeasons']);if(p.gallery?.length)items.push(['Imágenes y mapas','#projectVisuals']);if(p.videos?.length)items.push(['Tráilers y eventos','#projectVideos']);items.push(['Comentarios','#projectComments']);return `<nav class="project-outline"><span class="eyebrow">NEGATIVE MC / ARCHIVE</span><h3>En esta página</h3>${items.map(([label,target],i)=>`<a href="${target}"><span>${String(i+1).padStart(2,'0')}</span>${label}</a>`).join('')}</nav>`}
+function initNmcMediaCarousels(){
+  document.querySelectorAll('[data-project-media-carousel]').forEach(carousel=>{
+    if(carousel.dataset.ready==='true')return;
+    const track=carousel.querySelector('[data-project-media-track]'),dots=Array.from(carousel.querySelectorAll('[data-project-media-dot]'));
+    const previous=carousel.querySelector('[data-project-media-prev]'),next=carousel.querySelector('[data-project-media-next]');
+    if(!track)return;
+    const slides=Array.from(track.children);if(!slides.length)return;
+    carousel.dataset.ready='true';let active=0,startX=0,startY=0,dragging=false,suppressClick=false;
+    const render=()=>{track.style.transform='translate3d(-'+(active*100)+'%,0,0)';slides.forEach((slide,i)=>slide.setAttribute('aria-hidden',i===active?'false':'true'));dots.forEach((dot,i)=>{dot.classList.toggle('is-active',i===active);dot.setAttribute('aria-current',i===active?'true':'false')});if(previous)previous.disabled=slides.length<2;if(next)next.disabled=slides.length<2};
+    const move=delta=>{if(slides.length<2)return;active=(active+delta+slides.length)%slides.length;render()};
+    previous?.addEventListener('click',()=>move(-1));next?.addEventListener('click',()=>move(1));dots.forEach((dot,i)=>dot.addEventListener('click',()=>{active=i;render()}));
+    carousel.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;startX=e.clientX;startY=e.clientY;dragging=true});
+    carousel.addEventListener('pointerup',e=>{if(!dragging)return;dragging=false;const dx=e.clientX-startX,dy=e.clientY-startY;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)){move(dx<0?1:-1);suppressClick=true;window.setTimeout(()=>{suppressClick=false},0)}});
+    carousel.addEventListener('pointercancel',()=>{dragging=false});carousel.addEventListener('click',e=>{if(suppressClick){e.preventDefault();e.stopPropagation();suppressClick=false}},true);
+    carousel.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();move(-1)}else if(e.key==='ArrowRight'){e.preventDefault();move(1)}});
+    render();
+  });
+}
 function main(){
   if(!p)return;
   document.title=`${p.title} — NegativeStudios`;
   document.body.insertAdjacentHTML('afterbegin',nav());
   const sections=p.sections.map((s,index)=>`<section class="nmc-section project-story-section" id="nmc-section-${index+1}">${s.title?`<span class="project-section-number">${String(index+1).padStart(2,'0')}</span><h2 class="nmc-section-title">${esc(s.title)}</h2>`:''}${s.p.map(x=>`<p>${esc(x)}</p>`).join('')}</section>`).join('');
   document.querySelector('#nmcPage').innerHTML=nmcDetailHero()+`<section class="section nmc-content-wrap"><div class="container nmc-layout nmc-rework-layout"><aside class="nmc-detail-rail">${nmcOutline()}${sidebarComments()}</aside><article class="nmc-copy project-detail-content"><div id="projectOverview" class="project-overview-block">${sections}</div>${gallery()}${children()}${videos()}<section class="nmc-section nmc-source"><span class="eyebrow">Archivo original</span><p>Consulta la referencia de esta página en el archivo histórico del proyecto.</p><a class="btn ghost" href="${p.source}" target="_blank" rel="noreferrer">Abrir página original ↗</a></section>${comments()}</article></div></section>`;
+  initNmcMediaCarousels();
   document.body.insertAdjacentHTML('beforeend',footer());
   const menu=document.querySelector('.menu-btn'),n=document.querySelector('#navLinks');
   menu?.addEventListener('click',()=>{n?.classList.toggle('open');menu.setAttribute('aria-expanded',n?.classList.contains('open')?'true':'false')});

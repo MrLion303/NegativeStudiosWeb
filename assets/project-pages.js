@@ -11,7 +11,58 @@
 const SCRIPT_URL=document.currentScript&&document.currentScript.src;
 const PAGES={
   'personajes':{title:'Personajes',label:'Proyectos · Archivo',source:'https://sites.google.com/view/negativestudios/proyectos/personajes',sections:[]},
-  'overland':{title:'OVERLAND',label:'Proyecto · Fase 2',source:'https://sites.google.com/view/negativestudios/proyectos/overland',gallery:[['imagenes-proyectos/OVERLAND/banner_promocional.png','Banner promocional de OVERLAND'],['imagenes-proyectos/OVERLAND/mapa_con_nombres_semana_1.png','Mapa de la primera semana'],['imagenes-proyectos/OVERLAND/estudios_trabajando_en_el_proyecto.png','Producción y desarrollo'],['imagenes-proyectos/OVERLAND/personaje_1_gregor_con_fondo.png','Gregor'],['imagenes-proyectos/OVERLAND/personaje_2_eliana_con_fondo.png','Eliana'],['imagenes-proyectos/OVERLAND/teaser2.png','Material promocional: teaser 2']],sections:[{title:'TRÁILER CINEMATOGRÁFICO',p:[]},{title:'OVERLAND',p:['Es un SMP con cambios de dificultad, hecho para disfrutar la experiencia de Survival con Mods; contando con eventos semanales de Lore que expande el Universo Cinematográfico.','¿Estás listo para el DESAFÍO?']},{title:'DESARROLLO',p:['Este servidor da inicio a la Fase 2 del UCC (Universo Cinematográfico del Caos), el cual expande el Lore de los servidores de NegativeStudios y GG Studios.']},{title:'Teasers',p:['Teasers que fueron publicados meses antes de la salida del proyecto.']}],videos:[['f4QOdfNcB0k','Tráiler cinematográfico'],['JbNGIvFeDO4','Tráiler de gameplay'],['LJgxOPFldMY','Teaser 1'],['KkNRLeRSx4w','Teaser 2']]},
+  'overland':{
+    title:'OVERLAND',label:'Proyecto · Fase 2',source:'https://sites.google.com/view/negativestudios/proyectos/overland',
+    gallery:[
+      ['imagenes-proyectos/OVERLAND/banner_promocional.png','Banner promocional de OVERLAND'],
+      ['imagenes-proyectos/OVERLAND/mapa_con_nombres_semana_1.png','Mapa con nombres · Semana 1'],
+      ['imagenes-proyectos/OVERLAND/estudios_trabajando_en_el_proyecto.png','Producción y desarrollo'],
+      ['imagenes-proyectos/OVERLAND/personaje_1_gregor_con_fondo.png','Gregor'],
+      ['imagenes-proyectos/OVERLAND/personaje_2_eliana_con_fondo.png','Eliana'],
+      ['imagenes-proyectos/OVERLAND/teaser2.png','Teaser visual 2'],
+      ['imagenes-proyectos/OVERLAND/teaser3.png','Teaser visual 3']
+    ],
+    visualGroups:[
+      {title:'IDENTIDAD Y ARTE OFICIAL',description:'La identidad visual que presenta el mundo de OVERLAND.',items:[
+        ['imagenes-proyectos/OVERLAND/banner_promocional.png','Banner promocional'],
+        ['imagenes-proyectos/OVERLAND/principal.png','Arte principal de OVERLAND']
+      ]},
+      {title:'MAPA CON NOMBRES · SEMANA 1',description:'El mapa de la primera semana, con las ubicaciones identificadas.',items:[
+        ['imagenes-proyectos/OVERLAND/mapa_con_nombres_semana_1.png','Mapa con nombres de la primera semana']
+      ]},
+      {title:'PRODUCCIÓN DEL PROYECTO',description:'Parte del trabajo detrás de la preparación del servidor.',items:[
+        ['imagenes-proyectos/OVERLAND/estudios_trabajando_en_el_proyecto.png','El equipo trabajando en OVERLAND']
+      ]},
+      {title:'PERSONAJES',description:'Personajes que forman parte del universo de OVERLAND.',items:[
+        ['imagenes-proyectos/OVERLAND/personaje_1_gregor_con_fondo.png','Gregor'],
+        ['imagenes-proyectos/OVERLAND/personaje_2_eliana_con_fondo.png','Eliana']
+      ]},
+      {title:'TEASERS VISUALES',description:'Imágenes publicadas para adelantar la llegada del proyecto.',carousel:true,items:[
+        ['imagenes-proyectos/OVERLAND/teaser2.png','Teaser visual 2'],
+        ['imagenes-proyectos/OVERLAND/teaser3.png','Teaser visual 3']
+      ]}
+    ],
+    sections:[
+      {title:'OVERLAND',p:['Es un SMP con cambios de dificultad, hecho para disfrutar la experiencia de Survival con Mods; contando con eventos semanales de Lore que expande el Universo Cinematográfico.','¿Estás listo para el DESAFÍO?']},
+      {title:'DESARROLLO',p:['Este servidor da inicio a la Fase 2 del UCC (Universo Cinematográfico del Caos), el cual expande el Lore de los servidores de NegativeStudios y GG Studios.']}
+    ],
+    videos:[
+      ['f4QOdfNcB0k','Tráiler cinematográfico'],
+      ['JbNGIvFeDO4','Tráiler de gameplay'],
+      ['LJgxOPFldMY','Teaser 1'],
+      ['KkNRLeRSx4w','Teaser 2']
+    ],
+    videoGroups:[
+      {title:'TRÁILERES OFICIALES',description:'La presentación cinematográfica y el vistazo al gameplay de OVERLAND.',items:[
+        ['f4QOdfNcB0k','Tráiler cinematográfico'],
+        ['JbNGIvFeDO4','Tráiler de gameplay']
+      ]},
+      {title:'TEASERS',description:'Adelantos publicados antes del estreno del proyecto.',items:[
+        ['LJgxOPFldMY','Teaser 1'],
+        ['KkNRLeRSx4w','Teaser 2']
+      ]}
+    ]
+  },
   'proyecto-y':{title:'PROYECTO Y',label:'Proyecto · Fase 1',source:'https://sites.google.com/view/negativestudios/proyectos/proyecto-y',gallery:[['imagenes-proyectos/proyecto_y/fondo.png','Arte del mundo de Proyecto Y'],['imagenes-proyectos/proyecto_y/promocional_evento_final.png','Promoción del evento final'],['imagenes-proyectos/proyecto_y/logo_sin_fondo_de_evento_final_del_servidor.png','Identidad del evento final']],sections:[{title:'PROYECTO Y',p:['SMP secuela de Proyecto X, un servidor basado en la época medieval. Creado principalmente por el Bobiverso en colaboración con Negative.']},{title:'MAPA',p:['Proyecto Y cuenta con un mapa interactivo explorable, a demás de mundo abierto survival Vanilla.']},{title:'INVITADOS',p:['Estos son los jugadores invitados de Proyecto Y, siendo revelados en nuestras redes sociales!']},{title:'Evento Final',p:['Proyecto Y tuvo un evento final para terminar con su existencia. Un evento en vivo que solo pudo verse una vez en toda la historia!']}],videos:[['WGDLCsLLxkw','Evento final: Purga a la Realidad']]},
   'parasites':{title:'PARASITES',label:'Proyecto · Fase 2',source:'https://sites.google.com/view/negativestudios/proyectos/parasites',gallery:[['imagenes-proyectos/PARASITES/fondo.png','Arte del mundo infectado'],['imagenes-proyectos/PARASITES/logo_con_fondo_promocional.png','Identidad promocional'],['imagenes-proyectos/PARASITES/logo_sin_fondo.png','Logotipo de PARASITES']],sections:[{title:'PARASITES',p:['El mundo que conocemos ha quedado infectado. Los supervivientes deberán encontrar la forma de poder devolver el mundo a la normalidad. Un evento de 6 días original en el que adaptarse es la escapatoria.']}]},
   'culling-games':{title:'CULLING GAMES',label:'Proyecto · No canon',source:'https://sites.google.com/view/negativestudios/proyectos/culling-games',sections:[{title:'Jujutsu Kaisen: Juego del Sacrificio',p:['Un evento basado en la Temporada 3 del anime de Jujutsu Kaisen. Un Battle Royale con técnicas ritual, donde el ganador será el último que quede en pie.','Estrenado en enero del 2026.']}]},
@@ -30,8 +81,58 @@ function nav(){return `<header class="nav"><div class="container nav-inner"><a c
 function socialIcons(){return `<div class="footer-social-icons">${socials.map(([name,url,slug])=>`<a href="${url}" target="_blank" rel="noreferrer" title="${name}" aria-label="${name}"><img src="https://cdn.simpleicons.org/${slug}/ffffff" alt="" loading="lazy"></a>`).join('')}</div>`}
 function footer(){return `<footer class="footer banned-footer"><div class="container banned-footer-inner"><div class="banned-footer-top"><a class="footer-wordmark" href="${navHref('index.html')}"><img src="${href('assets/media/brand-logo.webp')}" alt="NegativeStudios"><span><b>NEGATIVE</b><br>STUDIOS<sup>®</sup></span></a><div class="footer-column"><h4>NOSOTROS</h4><a href="${navHref('acerca.html')}">Sobre nosotros</a><a href="${navHref('colaboradores.html')}">Colaboradores</a><a href="${navHref('contacto.html')}">Contacto</a></div><div class="footer-column"><h4>LEGAL</h4><a href="${navHref('legal.html#terminos')}">Términos &amp;<br>Condiciones</a><a href="${navHref('legal.html#privacidad')}">Política de<br>Privacidad</a></div><div class="footer-column"><h4>COMMUNITY</h4><a href="https://discord.gg/nKxBA7qzAU" target="_blank" rel="noreferrer">Discord</a></div></div><div class="banned-footer-divider"></div><div class="banned-footer-bottom"><p>© Todos los derechos reservados. <a href="${navHref('index.html')}">NegativeStudios</a>. Vigente desde 2022.</p>${socialIcons()}</div></div></footer>`}
 function media(){const image=window.NS_PROJECT_ARTWORK?.[key]||'';const cls=image?'project-media-frame':'project-media-frame project-media-fallback';return `<div class="project-media-frame project-detail-art ${image?'':'project-media-fallback'}">${image?`<img data-ns-project-image="${key}" src="${href(image)}" alt="Portada de ${esc(p.title)}" fetchpriority="high">`:''}<div class="project-media-caption"><span class="pill">${esc(p.label)}</span></div><span class="project-art-index">NEGATIVE / ${esc(key.toUpperCase())}</span></div>`}
-function gallery(){if(!p.gallery?.length)return '';return `<section class="nmc-section project-gallery-section" id="projectGallery"><div class="project-block-heading"><span class="eyebrow">Archivo visual</span><h2 class="nmc-section-title">Galería del proyecto</h2><p>Material gráfico, mapas y momentos que forman parte de esta experiencia.</p></div><div class="project-gallery">${p.gallery.map(([src,caption],index)=>`<figure class="project-gallery-card"><img src="${href(src)}" alt="${esc(caption)}" loading="lazy" decoding="async"><figcaption><span>${String(index+1).padStart(2,'0')}</span>${esc(caption)}</figcaption></figure>`).join('')}</div></section>`}
-function videos(){if(!p.videos?.length)return '';return `<section class="nmc-section project-videos-section" id="projectVideos"><div class="project-block-heading"><span class="eyebrow">Piezas audiovisuales</span><h2 class="nmc-section-title">Míralo en movimiento.</h2><p>Tráilers, teasers y registros publicados en los canales oficiales del proyecto.</p></div><div class="video-grid">${p.videos.map(([id,t],index)=>`<article class="video-card"><div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}" title="${esc(t)}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><div class="video-label"><span>${String(index+1).padStart(2,'0')}</span>${esc(t)}</div></article>`).join('')}</div></section>`}
+function getVisualGroups(){
+  if(Array.isArray(p.visualGroups)&&p.visualGroups.length)return p.visualGroups;
+  const groups=new Map();
+  (p.gallery||[]).forEach(item=>{
+    const src=item[0]||'',caption=item[1]||'';
+    const keyText=(src+' '+caption).toLowerCase();
+    let key='art',title='ARTE E IDENTIDAD',description='Imágenes oficiales y recursos visuales del proyecto.';
+    if(/mapa|map_/.test(keyText)){key='maps';title='MAPAS Y TERRITORIOS';description='Mapas y referencias visuales del mundo.'}
+    else if(/teaser/.test(keyText)){key='teasers';title='TEASERS';description='Adelantos visuales publicados para el proyecto.'}
+    else if(/gregor|eliana|personaje|personajes/.test(keyText)){key='characters';title='PERSONAJES';description='Personajes que forman parte de esta experiencia.'}
+    else if(/muerte|eliminaci|registro/.test(keyText)){key='records';title='REGISTROS DE PARTIDA';description='Registros y momentos documentados durante el proyecto.'}
+    else if(/promoc|categor|evento|gala/.test(keyText)){key='promotion';title='PROMOCIÓN Y EVENTOS';description='Material relacionado con la difusión y los eventos.'}
+    if(!groups.has(key))groups.set(key,{title,description,items:[]});
+    groups.get(key).items.push(item);
+  });
+  return Array.from(groups.values());
+}
+function visualSections(){
+  const groups=getVisualGroups();
+  if(!groups.length)return '';
+  const visualCard=(item,index)=>'<figure class="project-visual-card"><div class="project-visual-frame"><img src="'+href(item[0])+'" alt="'+esc(item[1]||'Recurso visual')+'" loading="lazy" decoding="async"></div><figcaption><span>'+String(index+1).padStart(2,'0')+'</span>'+esc(item[1]||'Recurso visual')+'</figcaption></figure>';
+  return '<section class="project-visual-collection" id="projectVisuals" aria-label="Imágenes, mapas y material visual">'+groups.map((group,groupIndex)=>{
+    const items=group.items||[];
+    if(!items.length)return '';
+    const isCarousel=Boolean(group.carousel)||((group.title||'').toLowerCase().includes('teaser')&&items.length>1);
+    const contents=isCarousel
+      ? '<div class="project-visual-carousel" data-project-media-carousel tabindex="0"><div class="project-visual-viewport"><div class="project-visual-track" data-project-media-track>'+items.map((item,index)=>'<figure class="project-visual-slide"><div class="project-visual-frame"><img src="'+href(item[0])+'" alt="'+esc(item[1]||'Recurso visual')+'" loading="lazy" decoding="async"></div><figcaption><span>'+String(index+1).padStart(2,'0')+'</span>'+esc(item[1]||'Recurso visual')+'</figcaption></figure>').join('')+'</div></div><div class="project-visual-controls"><button type="button" data-project-media-prev aria-label="Imagen anterior">‹</button><div class="project-visual-dots" aria-label="Seleccionar imagen">'+items.map((_,index)=>'<button type="button" data-project-media-dot="'+index+'" aria-label="Ir a la imagen '+(index+1)+'"></button>').join('')+'</div><button type="button" data-project-media-next aria-label="Imagen siguiente">›</button></div></div>'
+      : '<div class="project-visual-grid">'+items.map(visualCard).join('')+'</div>';
+    return '<section class="project-visual-group" id="project-visual-'+(groupIndex+1)+'"><header class="project-visual-heading"><span class="eyebrow">ARCHIVO VISUAL / '+String(groupIndex+1).padStart(2,'0')+'</span><h2>'+esc(group.title||'Material visual')+'</h2>'+(group.description?'<p>'+esc(group.description)+'</p>':'')+'</header>'+contents+'</section>';
+  }).join('')+'</section>';
+}
+function getVideoGroups(){
+  if(Array.isArray(p.videoGroups)&&p.videoGroups.length)return p.videoGroups;
+  const groups=new Map();
+  (p.videos||[]).forEach(item=>{
+    const title=item[1]||'',lower=title.toLowerCase();
+    let key='special',name='CONTENIDO AUDIOVISUAL',description='Piezas publicadas en los canales oficiales del proyecto.';
+    if(/teaser|adelanto/.test(lower)){key='teasers';name='TEASERS';description='Adelantos publicados antes del lanzamiento.'}
+    else if(/tráiler|trailer|gameplay/.test(lower)){key='trailers';name='TRÁILERES';description='Presentaciones y avances oficiales.'}
+    else if(/evento|gala|purga|final/.test(lower)){key='events';name='EVENTOS Y TRANSMISIONES';description='Registros de eventos y momentos en vivo.'}
+    else if(/audio|historia|lore/.test(lower)){key='story';name='ARCHIVO DE HISTORIA';description='Material de audio y narrativa del proyecto.'}
+    if(!groups.has(key))groups.set(key,{title:name,description,items:[]});
+    groups.get(key).items.push(item);
+  });
+  return Array.from(groups.values());
+}
+function videos(){
+  const groups=getVideoGroups();
+  if(!groups.length)return '';
+  let index=0;
+  return '<section class="project-video-collection" id="projectVideos"><header class="project-video-main-heading"><span class="eyebrow">ARCHIVO AUDIOVISUAL</span><h2>Tráilers, teasers y eventos</h2><p>Cada pieza se organiza según el contenido que documenta.</p></header>'+groups.map((group,groupIndex)=>'<section class="project-video-group"><header class="project-video-heading"><span>'+String(groupIndex+1).padStart(2,'0')+' / NEGATIVE STUDIOS</span><h3>'+esc(group.title||'CONTENIDO AUDIOVISUAL')+'</h3>'+(group.description?'<p>'+esc(group.description)+'</p>':'')+'</header><div class="project-video-grid">'+(group.items||[]).map(([id,title])=>{index++;return '<article class="project-video-card"><div class="project-video-frame"><iframe src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'" title="'+esc(title)+'" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><div class="project-video-label"><span>'+String(index).padStart(2,'0')+'</span><strong>'+esc(title)+'</strong></div></article>'}).join('')+'</div></section>').join('')+'</section>';
+}
 function links(){if(!p.links?.length)return '';return `<section class="nmc-section project-links-section" id="projectLinks"><div class="project-block-heading"><span class="eyebrow">Continuar explorando</span><h2 class="nmc-section-title">Enlaces relacionados.</h2></div><div class="nmc-child-grid">${p.links.map(([t,u])=>`<a class="nmc-child" href="${u}" target="_blank" rel="noreferrer"><h3>${esc(t)}</h3><span class="nmc-arrow">Abrir enlace ↗</span></a>`).join('')}</div></section>`}
 function comments(){return `<section id="projectComments" class="project-comments nmc-section" data-project-comments data-project-slug="${key}"><div class="project-comments-heading"><div><span class="eyebrow">Comunidad</span><h2>Comentarios del proyecto</h2></div><span class="project-comments-count" data-project-comments-count>0 comentarios</span></div><div class="project-comments-compose" data-project-comments-compose></div><div class="account-message" id="projectCommentsMessage" hidden role="status" aria-live="polite"></div><div class="project-comments-feed" data-project-comments-feed><p class="project-comment-empty">Los comentarios aparecerán aquí.</p></div></section>`}
 
@@ -251,30 +352,14 @@ function initOverlandCountdown(){
 function overlandContentMarkup(){
   if(key!=='overland')return '';
   const findSection=title=>p.sections.find(section=>section.title===title);
-  const trailer=findSection('TRÁILER CINEMATOGRÁFICO');
   const overland=findSection('OVERLAND');
   const development=findSection('DESARROLLO');
-  const teasers=findSection('Teasers');
   const renderTextSection=section=>{
     if(!section)return '';
     return '<section class="nmc-section"><h2 class="nmc-section-title">'+esc(section.title)+'</h2>'+
       section.p.map(paragraph=>'<p>'+esc(paragraph)+'</p>').join('')+'</section>';
   };
-  const trailerVideos=(p.videos||[]).map(([id,title])=>
-    '<article class="video-card"><div class="video-frame"><iframe src="https://www.youtube.com/embed/'+encodeURIComponent(id)+'" title="'+esc(title)+'" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div></article>'
-  ).join('');
-  return (trailer?'<section class="nmc-section overland-trailer-section"><h2 class="nmc-section-title">'+esc(trailer.title)+'</h2><div class="video-grid overland-trailer-grid">'+trailerVideos+'</div></section>':'')+
-    '<div class="overland-info-grid">'+renderTextSection(overland)+renderTextSection(development)+'</div>'+
-    (teasers?'<div class="overland-teasers-layout">'+renderTextSection(teasers)+
-      '<section class="overland-carousel-panel" aria-label="Carrusel de imágenes de OVERLAND"><div class="overland-carousel" data-overland-carousel>'+
-      '<div class="overland-carousel-frame"><div class="overland-carousel-track" data-overland-carousel-track>'+
-      '<img src="'+href('assets/media/overland-gallery.webp')+'" alt="Imagen de OVERLAND" loading="lazy">'+
-      '<img src="'+href('assets/media/overland.webp')+'" alt="Otra imagen de OVERLAND" loading="lazy">'+
-      '</div></div><div class="overland-carousel-controls">'+
-      '<button type="button" data-overland-prev aria-label="Imagen anterior">‹</button>'+
-      '<div class="overland-carousel-dots" aria-label="Seleccionar imagen"></div>'+
-      '<button type="button" data-overland-next aria-label="Imagen siguiente">›</button>'+
-      '</div></div></section></div>':'');
+  return '<div class="overland-info-grid">'+renderTextSection(overland)+renderTextSection(development)+'</div>';
 }
 
 
@@ -361,27 +446,62 @@ const PROJECT_DECKS={
   permamuerte:'La colección de ediciones de Permadeath Casual y su evolución como experiencia hardcore.',
   'pdc-final-chapter':'La tercera edición de Permadeath Casual, con cambios de dificultad originales cada cinco días.'
 };
-function projectHero(){const deck=PROJECT_DECKS[key]||'Una experiencia creada dentro del archivo de proyectos de NegativeStudios.';const secondary=p.videos?.length?'#projectVideos':p.gallery?.length?'#projectGallery':'#projectOverview';const secondaryLabel=p.videos?.length?'Ver videos oficiales':'Explorar galería';return `<section class="project-detail-hero"><div class="container project-detail-hero-grid"><div class="project-detail-heading"><div class="nmc-breadcrumb"><a href="${navHref('proyectos.html')}">Proyectos</a><span>›</span><span>${esc(p.title)}</span></div><span class="eyebrow">${esc(p.label)}</span><h1 class="display nmc-title">${esc(p.title)}</h1><p class="project-detail-deck">${esc(deck)}</p><div class="project-detail-actions"><a class="btn primary" href="#projectOverview">Conocer el proyecto <span aria-hidden="true">↓</span></a><a class="btn ghost" href="${secondary}">${secondaryLabel} <span aria-hidden="true">↗</span></a></div></div><div class="project-detail-visual-wrap">${media()}</div></div><div class="container"><div class="project-detail-data"><span><small>CLASIFICACIÓN</small><b>${esc(p.label.replace('Proyecto · ','').replace(' · ',' / '))}</b></span><span><small>MATERIAL VISUAL</small><b>${p.gallery?.length||0} recursos</b></span><span><small>VIDEOS OFICIALES</small><b>${p.videos?.length||0} piezas</b></span><span><small>NEGATIVE STUDIOS</small><b>Archivo de proyectos ↗</b></span></div></div></section>`}
-function projectOutline(){const items=[['Resumen','#projectOverview']];if(key==='overland')items.push(['Progreso de desarrollo','#overlandProgressTitle'],['Cuenta regresiva','#overlandCountdownTitle']);if(p.gallery?.length)items.push(['Galería','#projectGallery']);if(p.videos?.length)items.push(['Videos oficiales','#projectVideos']);if(p.links?.length)items.push(['Enlaces relacionados','#projectLinks']);items.push(['Comentarios','#projectComments']);return `<nav class="project-outline"><span class="eyebrow">EN ESTA PÁGINA</span><h3>Explora el contenido</h3>${items.map(([label,target],i)=>`<a href="${target}"><span>${String(i+1).padStart(2,'0')}</span>${label}</a>`).join('')}</nav>`}
+function initProjectMediaCarousels(){
+  document.querySelectorAll('[data-project-media-carousel]').forEach(carousel=>{
+    if(carousel.dataset.ready==='true')return;
+    const track=carousel.querySelector('[data-project-media-track]');
+    const dots=Array.from(carousel.querySelectorAll('[data-project-media-dot]'));
+    const previous=carousel.querySelector('[data-project-media-prev]');
+    const next=carousel.querySelector('[data-project-media-next]');
+    if(!track)return;
+    const slides=Array.from(track.children);
+    if(!slides.length)return;
+    carousel.dataset.ready='true';
+    let active=0,startX=0,startY=0,dragging=false,suppressClick=false;
+    const render=()=>{
+      track.style.transform='translate3d(-'+(active*100)+'%,0,0)';
+      slides.forEach((slide,index)=>slide.setAttribute('aria-hidden',index===active?'false':'true'));
+      dots.forEach((dot,index)=>{dot.classList.toggle('is-active',index===active);dot.setAttribute('aria-current',index===active?'true':'false')});
+      if(previous)previous.disabled=slides.length<2;
+      if(next)next.disabled=slides.length<2;
+    };
+    const move=direction=>{if(slides.length<2)return;active=(active+direction+slides.length)%slides.length;render()};
+    previous?.addEventListener('click',()=>move(-1));
+    next?.addEventListener('click',()=>move(1));
+    dots.forEach((dot,index)=>dot.addEventListener('click',()=>{active=index;render()}));
+    carousel.addEventListener('pointerdown',event=>{if(event.pointerType==='mouse'&&event.button!==0)return;startX=event.clientX;startY=event.clientY;dragging=true});
+    carousel.addEventListener('pointerup',event=>{
+      if(!dragging)return;dragging=false;
+      const dx=event.clientX-startX,dy=event.clientY-startY;
+      if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)){move(dx<0?1:-1);suppressClick=true;window.setTimeout(()=>{suppressClick=false},0)}
+    });
+    carousel.addEventListener('pointercancel',()=>{dragging=false});
+    carousel.addEventListener('click',event=>{if(suppressClick){event.preventDefault();event.stopPropagation();suppressClick=false}},true);
+    carousel.addEventListener('keydown',event=>{if(event.key==='ArrowLeft'){event.preventDefault();move(-1)}else if(event.key==='ArrowRight'){event.preventDefault();move(1)}});
+    render();
+  });
+}
+function projectHero(){const deck=PROJECT_DECKS[key]||'Una experiencia creada dentro del archivo de proyectos de NegativeStudios.';const secondary=getVideoGroups().length?'#projectVideos':getVisualGroups().length?'#projectVisuals':'#projectOverview';const secondaryLabel=getVideoGroups().length?'Ver tráilers y eventos':'Explorar imágenes';return `<section class="project-detail-hero"><div class="container project-detail-hero-grid"><div class="project-detail-heading"><div class="nmc-breadcrumb"><a href="${navHref('proyectos.html')}">Proyectos</a><span>›</span><span>${esc(p.title)}</span></div><span class="eyebrow">${esc(p.label)}</span><h1 class="display nmc-title">${esc(p.title)}</h1><p class="project-detail-deck">${esc(deck)}</p><div class="project-detail-actions"><a class="btn primary" href="#projectOverview">Conocer el proyecto <span aria-hidden="true">↓</span></a><a class="btn ghost" href="${secondary}">${secondaryLabel} <span aria-hidden="true">↗</span></a></div></div><div class="project-detail-visual-wrap">${media()}</div></div><div class="container"><div class="project-detail-data"><span><small>CLASIFICACIÓN</small><b>${esc(p.label.replace('Proyecto · ','').replace(' · ',' / '))}</b></span><span><small>MATERIAL VISUAL</small><b>${getVisualGroups().reduce((count,group)=>count+(group.items?.length||0),0)} recursos</b></span><span><small>VIDEOS OFICIALES</small><b>${getVideoGroups().reduce((count,group)=>count+(group.items?.length||0),0)} piezas</b></span><span><small>NEGATIVE STUDIOS</small><b>Archivo de proyectos ↗</b></span></div></div></section>`}
+function projectOutline(){const items=[['Resumen','#projectOverview']];if(key==='overland')items.push(['Progreso de desarrollo','#overlandProgressTitle'],['Cuenta regresiva','#overlandCountdownTitle']);if(getVisualGroups().length)items.push(['Imágenes y mapas','#projectVisuals']);if(getVideoGroups().length)items.push(['Tráilers y eventos','#projectVideos']);if(p.links?.length)items.push(['Enlaces relacionados','#projectLinks']);items.push(['Comentarios','#projectComments']);return '<nav class="project-outline"><span class="eyebrow">EN ESTA PÁGINA</span><h3>Explora el contenido</h3>'+items.map(([label,target],i)=>'<a href="'+target+'"><span>'+String(i+1).padStart(2,'0')+'</span>'+label+'</a>').join('')+'</nav>'}
 function render(){
   if(!p)return;
   document.title=`${p.title} — NegativeStudios`;
   if(!document.querySelector('link[href*="refresh.css"]')){
     const l=document.createElement('link');l.rel='stylesheet';l.href=asset('assets/refresh.css?v=20260930a');document.head.appendChild(l);
   }
-  [['studio-wide.css','20261219-square-buttons'],['action-layout.css','20261023b']].forEach(([name,version])=>{
+  [['studio-wide.css','20261219-experience-rework'],['action-layout.css','20261023b']].forEach(([name,version])=>{
     if(!document.querySelector('link[href*="'+name+'"]')){const l=document.createElement('link');l.rel='stylesheet';l.href=asset('assets/'+name+'?v='+version);document.head.appendChild(l);}
   });
   const icon=document.querySelector('link[rel="icon"]');if(icon)icon.href=href('assets/media/brand-icon.webp');
   document.body.insertAdjacentHTML('afterbegin',nav());
   const sections=key==='overland'?'':p.sections.map((s,index)=>`<section class="nmc-section project-story-section" id="project-section-${index+1}">${s.title?`<span class="project-section-number">${String(index+1).padStart(2,'0')}</span><h2 class="nmc-section-title">${esc(s.title)}</h2>`:''}${s.p.map(x=>`<p>${esc(x)}</p>`).join('')}</section>`).join('');
   const story=key==='overland'?overlandContentMarkup():sections;
-  document.querySelector('#projectPage').innerHTML=projectHero()+overlandMarkup()+`<section class="section project-content-section" id="projectContent"><div class="container project-content-layout"><aside class="project-detail-rail">${projectOutline()}<div class="project-rail-note"><span>NEGATIVE / ARCHIVE</span><a href="${p.source}" target="_blank" rel="noreferrer">Consultar referencia original ↗</a></div></aside><article class="nmc-copy project-detail-content"><div class="project-overview-block" id="projectOverview">${story}</div>${gallery()}${key==='overland'?'':videos()}${links()}${comments()}</article></div></section>`;
-  if(key==='overland'){installOverlandStyles();initOverlandProgress();initOverlandCarousel();initOverlandCountdown();}
+  document.querySelector('#projectPage').innerHTML=projectHero()+overlandMarkup()+`<section class="section project-content-section" id="projectContent"><div class="container project-content-layout"><aside class="project-detail-rail">${projectOutline()}<div class="project-rail-note"><span>NEGATIVE / ARCHIVE</span><a href="${p.source}" target="_blank" rel="noreferrer">Consultar referencia original ↗</a></div></aside><article class="nmc-copy project-detail-content"><div class="project-overview-block" id="projectOverview">${story}</div>${visualSections()}${videos()}${links()}${comments()}</article></div></section>`;
+  initProjectMediaCarousels();if(key==='overland'){installOverlandStyles();initOverlandProgress();initOverlandCountdown();}
   document.body.insertAdjacentHTML('beforeend',footer());
   if(!document.querySelector('script[src*="dev-runtime.js"]')){const ds=document.createElement('script');ds.src=asset('assets/dev-runtime.js?v=10');document.body.appendChild(ds);}
   const menu=document.querySelector('.menu-btn'),n=document.querySelector('#navLinks');menu?.addEventListener('click',()=>{n?.classList.toggle('open');menu.setAttribute('aria-expanded',n?.classList.contains('open')?'true':'false');});
-  if(!document.querySelector('script[data-ns-account-script]')){const accountScript=document.createElement('script');accountScript.src=new URL('accounts.js?v=20261030i',SCRIPT_URL).href;accountScript.dataset.nsAccountScript='true';document.body.appendChild(accountScript);}
+  if(!document.querySelector('script[data-ns-account-script]')){const accountScript=document.createElement('script');accountScript.src=new URL('accounts.js?v=20261219-experience-rework',SCRIPT_URL).href;accountScript.dataset.nsAccountScript='true';document.body.appendChild(accountScript);}
 }
-function start(){const script=document.createElement('script');const artworkUrl=new URL('project-artwork.js',SCRIPT_URL);artworkUrl.searchParams.set('v','20261219-square-buttons');script.src=artworkUrl.href;script.onload=function(){Promise.resolve(window.NS_PROJECT_ARTWORK_READY).then(render)};script.onerror=render;document.head.appendChild(script)}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start()
+function start(){const script=document.createElement('script');const artworkUrl=new URL('project-artwork.js',SCRIPT_URL);artworkUrl.searchParams.set('v','20261219-experience-rework');script.src=artworkUrl.href;script.onload=function(){Promise.resolve(window.NS_PROJECT_ARTWORK_READY).then(render)};script.onerror=render;document.head.appendChild(script)}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start()
 })();

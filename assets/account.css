@@ -529,3 +529,39 @@ dialog.ns-modal::backdrop{background:rgba(1,6,13,.75);backdrop-filter:blur(5px)}
   background: linear-gradient(135deg, rgba(167, 52, 66, .72), rgba(83, 22, 34, 1));
   border-color: rgba(255, 157, 157, .9);
 }
+
+
+/* Compact, stable account actions on narrow navigation bars. */
+@media(max-width:720px){
+  .nav-inner{gap:8px!important}
+  .nav-inner>.brand{min-width:0!important;white-space:nowrap!important}
+  .nav-inner>.brand span{font-size:.82rem!important}
+  .nav-actions{
+    display:flex!important;
+    flex:0 0 auto!important;
+    min-width:0!important;
+    margin-left:auto!important;
+    gap:6px!important;
+  }
+  .nav-actions .client-download:not(.ns-account-link){display:none!important}
+  .nav-actions .ns-account-link:not(.ns-account-link--profile){
+    display:inline-flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    width:auto!important;
+    min-width:76px!important;
+    max-width:none!important;
+    height:38px!important;
+    min-height:38px!important;
+    padding:0 10px!important;
+    white-space:nowrap!important;
+    font-size:.72rem!important;
+    line-height:1!important;
+  }
+  .nav-actions .ns-account-link .client-download-label{display:inline!important}
+  .nav-inner>.menu-btn{width:40px!important;height:40px!important;flex:0 0 40px!important}
+}
+@media(max-width:390px){
+  .nav-inner>.brand span{display:none!important}
+  .nav-actions .ns-account-link:not(.ns-account-link--profile){min-width:70px!important;padding:0 8px!important}
+}

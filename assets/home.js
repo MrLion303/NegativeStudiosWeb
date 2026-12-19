@@ -160,6 +160,35 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  let swipeStartX = 0;
+  let swipeStartY = 0;
+  let swipeTracking = false;
+  let suppressSwipeClick = false;
+  carousel.addEventListener('pointerdown', event => {
+    if (event.target.closest('button')) return;
+    swipeStartX = event.clientX;
+    swipeStartY = event.clientY;
+    swipeTracking = true;
+    try { carousel.setPointerCapture(event.pointerId); } catch (_) {}
+  });
+  carousel.addEventListener('pointerup', event => {
+    if (!swipeTracking) return;
+    swipeTracking = false;
+    const dx = event.clientX - swipeStartX;
+    const dy = event.clientY - swipeStartY;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+      showProject(currentProject + (dx < 0 ? 1 : -1));
+      suppressSwipeClick = true;
+      window.setTimeout(() => { suppressSwipeClick = false; }, 0);
+    }
+  });
+  carousel.addEventListener('pointercancel', () => { swipeTracking = false; });
+  carousel.addEventListener('click', event => {
+    if (!suppressSwipeClick) return;
+    event.preventDefault();
+    event.stopPropagation();
+    suppressSwipeClick = false;
+  }, true);
   carousel.addEventListener('mouseenter', stopProjectTimer);
   carousel.addEventListener('mouseleave', startProjectTimer);
   carousel.addEventListener('focusin', stopProjectTimer);
@@ -182,6 +211,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  showProject(0, false);
+  showProject(currentProject, false);
   startProjectTimer();
 });
