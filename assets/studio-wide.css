@@ -421,3 +421,8 @@ html[data-ns-project-theme] .project-media-frame{border-color:var(--ns-project-a
   .project-media-frame{border-radius:17px!important}
   .original-subpage{padding:18px!important}
 }
+
+/* NegativeMC shared purple identity on every episode and season page. */
+html:has(#nmcPage){--ns-project-accent:#9065ff;--ns-project-accent-soft:rgba(144,101,255,.24);--ns-project-accent-alt:#c1a9ff}
+html:has(#nmcPage) .eyebrow,html:has(#nmcPage) .nmc-arrow{color:var(--ns-project-accent)!important}
+html:has(#nmcPage) .nmc-hero{background:radial-gradient(ellipse at 82% 0%,var(--ns-project-accent-soft),transparent 37rem),radial-gradient(ellipse at 10% 50%,rgba(82,123,255,.07),transparent 34rem)!important}
