@@ -52,11 +52,18 @@ function getNmcVideoGroups(){
     return rank(a)-rank(b);
   });
 }
-function videos(){
-  const groups=getNmcVideoGroups();
+function renderNmcVideoCollection(groups,id,title,description){
   if(!groups.length)return '';
   let index=0;
-  return '<section class="project-video-collection nmc-video-collection" id="projectVideos"><header class="project-video-main-heading"><span class="eyebrow">ARCHIVO AUDIOVISUAL</span><h2>Contenido en video</h2><p>Tráilers, adelantos y registros separados por tipo de contenido.</p></header>'+groups.map((group,groupIndex)=>'<section class="project-video-group"><header class="project-video-heading"><span>'+String(groupIndex+1).padStart(2,'0')+' / NEGATIVEMC</span><h3>'+esc(group.title)+'</h3><p>'+esc(group.description)+'</p></header><div class="project-video-grid">'+group.items.map(([id,title])=>{index++;return '<article class="project-video-card"><div class="project-video-frame"><iframe src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'" title="'+esc(title)+'" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><div class="project-video-label"><span>'+String(index).padStart(2,'0')+'</span><strong>'+esc(title)+'</strong></div></article>'}).join('')+'</div></section>').join('')+'</section>';
+  return '<section class="project-video-collection nmc-video-collection" id="'+id+'"><header class="project-video-main-heading"><span class="eyebrow">ARCHIVO AUDIOVISUAL</span><h2>'+title+'</h2><p>'+description+'</p></header>'+groups.map((group,groupIndex)=>'<section class="project-video-group"><header class="project-video-heading"><span>'+String(groupIndex+1).padStart(2,'0')+' / NEGATIVEMC</span><h3>'+esc(group.title)+'</h3><p>'+esc(group.description)+'</p></header><div class="project-video-grid">'+group.items.map(([id,title])=>{index++;return '<article class="project-video-card"><div class="project-video-frame"><iframe src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'" title="'+esc(title)+'" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><div class="project-video-label"><span>'+String(index).padStart(2,'0')+'</span><strong>'+esc(title)+'</strong></div></article>'}).join('')+'</div></section>').join('')+'</section>';
+}
+function videos(){
+  const groups=getNmcVideoGroups().filter(group=>!/teaser|adelanto/i.test(group.title||''));
+  return renderNmcVideoCollection(groups,'projectVideos','Tráilers y contenido audiovisual','Tráilers oficiales, gameplay, eventos y registros del contenido principal.');
+}
+function teaserVideos(){
+  const groups=getNmcVideoGroups().filter(group=>/teaser|adelanto/i.test(group.title||''));
+  return renderNmcVideoCollection(groups,'projectTeasers','Teasers y adelantos','Avances promocionales que complementan el archivo del proyecto.');
 }
 function getNmcVisualGroups(){
   const groups=new Map();
@@ -86,7 +93,7 @@ function gallery(){
     const cards=items.map((item,index)=>{
       const source=href(item[0]),label=esc(item[1]||'Recurso visual');
       const preserveDetails=/mapa|map|pase de batalla|inventario|captura|plano|estad[ií]stica|contenido del juego/i.test((group.title||'')+' '+label);
-      const fit=preserveDetails?'contain':'cover';
+      const fit='contain';
       const backdrop=source.replace(/'/g,'%27').replace(/\\/g,'%5C');
       return `<figure class="project-visual-card"><button class="project-gallery-zoom" type="button" style="--gallery-backdrop:url('${backdrop}');--gallery-fit:${fit}" data-gallery-open data-gallery-src="${source}" data-gallery-caption="${label}" aria-label="Ampliar: ${label}"><img src="${source}" alt="${label}" loading="lazy" decoding="async"><span class="project-gallery-zoom-indicator" aria-hidden="true">↗</span></button><figcaption><span class="project-visual-index">${String(index+1).padStart(2,'0')}</span><span class="project-visual-caption">${label}</span></figcaption></figure>`;
     }).join('');
@@ -99,7 +106,7 @@ function comments(){return `<section id="projectComments" class="project-comment
 function sidebarComments(){return `<section class="project-sidebar-comments" data-project-sidebar-comments data-project-slug="${key==='main'?'negativemc-episodio-3':'negativemc-'+key}"><div class="project-sidebar-comments-heading"><span class="eyebrow">Comunidad</span><h2>Comentarios</h2><span class="project-sidebar-comments-total"><b data-project-sidebar-count>0</b> en total</span></div><div class="project-sidebar-comments-feed" data-project-sidebar-feed><p class="project-sidebar-comments-empty">Cargando comentarios…</p></div><a class="project-sidebar-comments-link" href="#projectComments">Ver todos los comentarios <span aria-hidden="true">→</span></a></section>`}
 
 function nmcDetailHero(){const opening=(p.sections||[]).flatMap(s=>s.p||[]).find(Boolean)||'Explora esta parte del archivo de NegativeMC Episodio 3.';const intro=opening.length>220?opening.slice(0,217).trimEnd()+'…':opening;const cover=p.cover?`<figure class="nmc-detail-art"><img src="${href(p.cover)}" alt="Arte de ${esc(p.title)}" fetchpriority="high"><figcaption>NEGATIVE MC / ${esc(p.title.toUpperCase())}</figcaption></figure>`:'';return `<section class="nmc-hero nmc-detail-hero"><div class="container nmc-detail-hero-grid"><div class="nmc-detail-copy"><div class="nmc-breadcrumb">${crumbs()}</div><span class="eyebrow">${esc(p.label)}</span><h1 class="display nmc-title">${esc(p.title)}</h1><p class="nmc-detail-deck">${esc(intro)}</p><div class="project-detail-actions"><a class="btn primary" href="#projectOverview">Explorar contenido ↓</a><a class="btn ghost" href="${p.videos?.length?'#projectVideos':p.children?.length?'#projectSeasons':'#projectVisuals'}">${p.videos?.length?'Ver videos y eventos':p.children?.length?'Ver temporadas':'Ver imágenes'} ↗</a></div></div>${cover}</div></section>`}
-function nmcOutline(){const items=[['Historia y detalles','#projectOverview']];if(p.videos?.length)items.push(['Tráilers y eventos','#projectVideos']);if(p.gallery?.length)items.push(['Imágenes y mapas','#projectVisuals']);if(p.children?.length)items.push(['Temporadas / páginas','#projectSeasons']);items.push(['Comentarios','#projectComments']);return `<nav class="project-outline"><span class="eyebrow">NEGATIVE MC / ARCHIVE</span><h3>En esta página</h3>${items.map(([label,target],i)=>`<a href="${target}"><span>${String(i+1).padStart(2,'0')}</span>${label}</a>`).join('')}</nav>`}
+function nmcOutline(){const items=[['Historia y detalles','#projectOverview']];if(p.videos?.some(item=>!/teaser|adelanto/i.test(item[1]||'')))items.push(['Tráilers y eventos','#projectVideos']);if(p.gallery?.length)items.push(['Imágenes y mapas','#projectVisuals']);if(p.videos?.some(item=>/teaser|adelanto/i.test(item[1]||'')))items.push(['Teasers y adelantos','#projectTeasers']);if(p.children?.length)items.push(['Temporadas / páginas','#projectSeasons']);items.push(['Comentarios','#projectComments']);return `<nav class="project-outline"><span class="eyebrow">NEGATIVE MC / ARCHIVE</span><h3>En esta página</h3>${items.map(([label,target],i)=>`<a href="${target}"><span>${String(i+1).padStart(2,'0')}</span>${label}</a>`).join('')}</nav>`}
 function initNmcGalleryViewer(){
   if(window.NS_GALLERY_VIEWER_READY)return;
   window.NS_GALLERY_VIEWER_READY=true;
@@ -133,7 +140,7 @@ function main(){
   document.title=`${p.title} — NegativeStudios`;
   document.body.insertAdjacentHTML('afterbegin',nav());
   const sections=p.sections.map((s,index)=>`<section class="nmc-section project-story-section" id="nmc-section-${index+1}">${s.title?`<span class="project-section-number">${String(index+1).padStart(2,'0')}</span><h2 class="nmc-section-title">${esc(s.title)}</h2>`:''}${s.p.map(x=>`<p>${esc(x)}</p>`).join('')}</section>`).join('');
-  document.querySelector('#nmcPage').innerHTML=nmcDetailHero()+`<section class="section nmc-content-wrap"><div class="container nmc-layout nmc-rework-layout"><aside class="nmc-detail-rail">${nmcOutline()}${sidebarComments()}</aside><article class="nmc-copy project-detail-content"><div id="projectOverview" class="project-overview-block">${sections}</div>${videos()}${gallery()}${children()}<section class="nmc-section nmc-source"><span class="eyebrow">Archivo original</span><p>Consulta la referencia de esta página en el archivo histórico del proyecto.</p><a class="btn ghost" href="${p.source}" target="_blank" rel="noreferrer">Abrir página original ↗</a></section>${comments()}</article></div></section>`;
+  document.querySelector('#nmcPage').innerHTML=nmcDetailHero()+`<section class="section nmc-content-wrap"><div class="container nmc-layout nmc-rework-layout"><aside class="nmc-detail-rail">${nmcOutline()}${sidebarComments()}</aside><article class="nmc-copy project-detail-content"><div id="projectOverview" class="project-overview-block">${sections}</div>${videos()}${gallery()}${children()}${teaserVideos()}<section class="nmc-section nmc-source"><span class="eyebrow">Archivo original</span><p>Consulta la referencia de esta página en el archivo histórico del proyecto.</p><a class="btn ghost" href="${p.source}" target="_blank" rel="noreferrer">Abrir página original ↗</a></section>${comments()}</article></div></section>`;
   initNmcGalleryViewer();
   document.body.insertAdjacentHTML('beforeend',footer());
   const menu=document.querySelector('.menu-btn'),n=document.querySelector('#navLinks');
