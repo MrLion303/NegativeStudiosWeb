@@ -452,3 +452,117 @@ h1,h2,h3,h4,.display,.title,.nmc-title,.project-detail-heading,.project-detail-d
 .video-frame iframe{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;border:0!important}
 .video-label{min-height:50px!important;padding:12px 14px!important;line-height:1.4!important;overflow-wrap:anywhere!important}
 @media(max-width:620px){.video-grid{grid-template-columns:1fr!important}}
+
+
+/* Archivo de proyectos: cada proyecto usa exactamente la misma tarjeta y celda. */
+.project-phase-layout{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  grid-auto-rows:1fr!important;
+  align-items:stretch!important;
+  gap:18px!important;
+  width:100%!important;
+  min-width:0!important;
+}
+.project-phase-layout>.project-card,
+.project-phase-grid>.project-card{
+  display:grid!important;
+  grid-template-rows:auto minmax(250px,1fr)!important;
+  grid-column:auto!important;
+  grid-row:auto!important;
+  width:100%!important;
+  min-width:0!important;
+  min-height:0!important;
+  height:100%!important;
+  max-width:none!important;
+  aspect-ratio:auto!important;
+  align-self:stretch!important;
+  overflow:hidden!important;
+}
+.project-phase-layout>.project-card::before,
+.project-phase-layout>.project-card::after{display:none!important}
+.project-phase-layout>.project-card .project-card-visual,
+.project-phase-grid>.project-card .project-card-visual{
+  width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  aspect-ratio:16/9!important;
+  flex:none!important;
+  overflow:hidden!important;
+}
+.project-phase-layout>.project-card .project-card-copy,
+.project-phase-grid>.project-card .project-card-copy{
+  display:grid!important;
+  grid-template-rows:34px 2.7em 5.9em auto!important;
+  align-content:start!important;
+  align-items:start!important;
+  gap:10px!important;
+  min-width:0!important;
+  min-height:250px!important;
+  height:100%!important;
+  padding:20px!important;
+  overflow:hidden!important;
+}
+.project-phase-layout>.project-card .project-card-overline,
+.project-phase-grid>.project-card .project-card-overline{
+  display:flex!important;
+  align-items:center!important;
+  flex-wrap:nowrap!important;
+  gap:8px!important;
+  width:100%!important;
+  height:34px!important;
+  min-height:34px!important;
+  overflow:hidden!important;
+  white-space:nowrap!important;
+}
+.project-phase-layout>.project-card .project-card-overline>*,
+.project-phase-grid>.project-card .project-card-overline>*{
+  min-width:0!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+  white-space:nowrap!important;
+}
+.project-phase-layout>.project-card .project-card-copy h3,
+.project-phase-grid>.project-card .project-card-copy h3{
+  display:-webkit-box!important;
+  -webkit-box-orient:vertical!important;
+  -webkit-line-clamp:2!important;
+  height:2.7em!important;
+  min-height:2.7em!important;
+  max-height:2.7em!important;
+  margin:0!important;
+  overflow:hidden!important;
+  line-height:1.25!important;
+  text-overflow:ellipsis!important;
+}
+.project-phase-layout>.project-card .project-card-copy p,
+.project-phase-grid>.project-card .project-card-copy p{
+  display:-webkit-box!important;
+  -webkit-box-orient:vertical!important;
+  -webkit-line-clamp:4!important;
+  height:5.9em!important;
+  min-height:5.9em!important;
+  max-height:5.9em!important;
+  margin:0!important;
+  overflow:hidden!important;
+  line-height:1.475!important;
+}
+.project-phase-layout>.project-card .project-card-bottom,
+.project-phase-grid>.project-card .project-card-bottom{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  align-self:end!important;
+  width:100%!important;
+  min-height:36px!important;
+  margin:0!important;
+  padding-top:10px!important;
+  border-top:1px solid rgba(167,139,250,.14)!important;
+}
+@media(max-width:980px){
+  .project-phase-layout{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px!important}
+}
+@media(max-width:620px){
+  .project-phase-layout{grid-template-columns:minmax(0,1fr)!important;gap:14px!important}
+  .project-phase-layout>.project-card .project-card-copy{padding:18px!important}
+}

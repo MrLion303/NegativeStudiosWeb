@@ -53,11 +53,11 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
     grouped.set('No canon', projects.filter(project => !used.has(project.id)));
 
-    const createCard = (project, phase, index, featured) => {
+    const createCard = (project, phase, index) => {
       const original = window.NS_ORIGINAL_CONTENT?.[project.id];
       const artwork = window.NS_PROJECT_ARTWORK?.[project.id] || project.artwork || '';
       const card = document.createElement('a');
-      card.className = featured ? 'project-card project-lead-card reveal' : 'project-card project-compact-card reveal';
+      card.className = 'project-card reveal';
       card.href = pageRoutes[project.id] || project.route || `proyecto.html?id=${encodeURIComponent(project.id)}`;
       card.dataset.phase = phase;
       card.dataset.status = project.status || '';
@@ -137,14 +137,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
       const layout = document.createElement('div');
       layout.className = 'project-phase-layout';
-      const lead = createCard(items[0], phase, ++index, true);
-      layout.appendChild(lead);
-      if (items.length > 1) {
-        const support = document.createElement('div');
-        support.className = 'project-phase-grid';
-        items.slice(1).forEach(project => support.appendChild(createCard(project, phase, ++index, false)));
-        layout.appendChild(support);
-      }
+      items.forEach(project => layout.appendChild(createCard(project, phase, ++index)));
       section.append(heading, layout);
       container.appendChild(section);
     });
