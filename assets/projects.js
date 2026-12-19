@@ -90,7 +90,14 @@ document.addEventListener('DOMContentLoaded', async () => {
       phaseLabel.textContent = phase + ' · ' + (project.type || 'Proyecto');
       overline.append(status, phaseLabel);
       const title = document.createElement('h3');
-      title.textContent = project.name || 'Proyecto';
+      title.className = 'project-card-title';
+      title.setAttribute('aria-label', project.name || 'Proyecto');
+      const titleTrack = document.createElement('span');
+      titleTrack.className = 'project-card-title-track';
+      const titlePrimary = document.createElement('span');
+      titlePrimary.textContent = project.name || 'Proyecto';
+      titleTrack.appendChild(titlePrimary);
+      title.appendChild(titleTrack);
       const description = document.createElement('p');
       description.textContent = original?.summary || project.summary || '';
       const bottom = document.createElement('div');
@@ -145,6 +152,31 @@ document.addEventListener('DOMContentLoaded', async () => {
     const countLabel = document.querySelector('[data-project-count]');
     if (countLabel) countLabel.textContent = `${index} proyectos en el archivo`;
     container.querySelectorAll('.reveal').forEach(card => card.classList.add('in'));
+    const refreshProjectTitles = () => {
+      container.querySelectorAll('.project-card-title').forEach(title => {
+        const track = title.querySelector('.project-card-title-track');
+        const first = track?.firstElementChild;
+        if (!track || !first) return;
+        track.querySelectorAll('[data-title-copy]').forEach(copy => copy.remove());
+        title.classList.remove('is-marquee');
+        track.style.removeProperty('--title-duration');
+        requestAnimationFrame(() => {
+          if (first.scrollWidth <= title.clientWidth + 2) return;
+          const copy = first.cloneNode(true);
+          copy.setAttribute('aria-hidden', 'true');
+          copy.dataset.titleCopy = 'true';
+          track.appendChild(copy);
+          const distance = first.getBoundingClientRect().width + 36;
+          track.style.setProperty('--title-duration', Math.max(9, distance / 34) + 's');
+          title.classList.add('is-marquee');
+        });
+      });
+    };
+    refreshProjectTitles();
+    if (window.ResizeObserver) {
+      const titleResizeObserver = new ResizeObserver(refreshProjectTitles);
+      container.querySelectorAll('.project-card-title').forEach(title => titleResizeObserver.observe(title));
+    } else window.addEventListener('resize', refreshProjectTitles, { passive: true });
     window.NSApplyProjectArtwork?.(document);
     document.dispatchEvent(new Event('projects-rendered'));
   } catch (error) {
