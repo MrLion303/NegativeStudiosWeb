@@ -384,3 +384,12 @@
   .home-projects-showcase{padding-top:76px!important;padding-bottom:82px!important}
   .home-project-slide{border-radius:18px!important}
 }
+
+/* Structural homepage composition: featured work -> studio story -> process -> invitation. */
+.home-projects-heading{display:flex!important;align-items:end!important;justify-content:space-between!important}
+.home-projects-heading>div{max-width:900px}
+.home-projects-heading .title{font-size:clamp(2.8rem,6vw,6.2rem)!important;line-height:.94!important}
+.home-studio-section .home-presentation-video-frame{height:100%}
+.home-studio-section .home-presentation-copy{max-width:none}
+.home-studio-film .home-presentation-video-frame iframe{object-fit:cover}
+@media(max-width:760px){.home-projects-heading{align-items:flex-start!important;flex-direction:column!important}}

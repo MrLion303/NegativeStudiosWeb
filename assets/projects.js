@@ -1,11 +1,9 @@
 document.addEventListener('DOMContentLoaded', async () => {
   const container = document.querySelector('#projectGrid');
   if (!container) return;
-
   try {
     if (!window.NS_DATA || !Array.isArray(window.NS_DATA.projects)) return;
     await window.NS_PROJECT_ARTWORK_READY;
-
     try {
       const response = await fetch('assets/project-registry.json?v=' + Date.now(), { cache: 'no-store' });
       if (response.ok) {
@@ -34,7 +32,6 @@ document.addEventListener('DOMContentLoaded', async () => {
       permamuerte: 'proyectos/permamuerte/index.html',
       'pdc-final-chapter': 'proyectos/pdc-final-chapter/index.html'
     };
-
     const phaseOrder = ['Fase 3', 'Fase 2', 'Fase 1', 'No canon'];
     const orderedIds = {
       'Fase 1': ['negativemc', 'negativemc-2', 'proyecto-x', 'negativemc-ep3', 'pc-rebirth', 'proyecto-y'],
@@ -45,7 +42,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     const projectById = new Map(projects.map(project => [project.id, project]));
     const used = new Set();
     const grouped = new Map(phaseOrder.map(phase => [phase, []]));
-
     for (const phase of phaseOrder.slice(0, 3)) {
       for (const id of orderedIds[phase]) {
         const project = projectById.get(id);
@@ -57,97 +53,104 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
     grouped.set('No canon', projects.filter(project => !used.has(project.id)));
 
+    const createCard = (project, phase, index, featured) => {
+      const original = window.NS_ORIGINAL_CONTENT?.[project.id];
+      const artwork = window.NS_PROJECT_ARTWORK?.[project.id] || project.artwork || '';
+      const card = document.createElement('a');
+      card.className = featured ? 'project-card project-lead-card reveal' : 'project-card project-compact-card reveal';
+      card.href = pageRoutes[project.id] || project.route || `proyecto.html?id=${encodeURIComponent(project.id)}`;
+      card.dataset.phase = phase;
+      card.dataset.status = project.status || '';
+      card.dataset.projectId = project.id;
+      card.dataset.editorSelectable = 'project-card';
+      const visual = document.createElement('div');
+      visual.className = 'project-card-visual';
+      if (artwork) {
+        const image = document.createElement('img');
+        image.src = artwork;
+        image.alt = 'Portada de ' + (project.name || 'proyecto');
+        image.dataset.nsProjectImage = project.id;
+        image.loading = 'lazy';
+        image.decoding = 'async';
+        image.onerror = () => { image.style.display = 'none'; };
+        visual.appendChild(image);
+      }
+      const number = document.createElement('span');
+      number.className = 'project-card-number';
+      number.textContent = String(index).padStart(2, '0');
+      visual.appendChild(number);
+      const copy = document.createElement('div');
+      copy.className = 'project-card-copy';
+      const overline = document.createElement('div');
+      overline.className = 'project-card-overline';
+      const status = document.createElement('span');
+      status.className = 'project-card-status' + (/próx|activo|desarrollo|anunciado/i.test(project.status || '') ? ' is-upcoming' : '');
+      status.textContent = project.status || 'Proyecto';
+      const phaseLabel = document.createElement('span');
+      phaseLabel.textContent = phase + ' · ' + (project.type || 'Proyecto');
+      overline.append(status, phaseLabel);
+      const title = document.createElement('h3');
+      title.textContent = project.name || 'Proyecto';
+      const description = document.createElement('p');
+      description.textContent = original?.summary || project.summary || '';
+      const bottom = document.createElement('div');
+      bottom.className = 'project-card-bottom';
+      const year = document.createElement('span');
+      year.textContent = project.year || '';
+      const action = document.createElement('span');
+      action.className = 'project-card-open';
+      action.innerHTML = 'Explorar proyecto <span aria-hidden="true">↗</span>';
+      bottom.append(year, action);
+      copy.append(overline, title, description, bottom);
+      card.append(visual, copy);
+      return card;
+    };
+
     container.replaceChildren();
     let index = 0;
-
-    phaseOrder.forEach(phase => {
+    phaseOrder.forEach((phase, phaseIndex) => {
       const items = grouped.get(phase);
       if (!items.length) return;
-
       const section = document.createElement('section');
       section.className = 'project-phase-section';
+      section.id = 'phase-' + (phase === 'No canon' ? 'no-canon' : phase.toLowerCase().replace(/\s+/g, '-'));
       section.dataset.phaseSection = phase;
 
       const heading = document.createElement('div');
-      heading.className = 'section-head project-phase-heading';
-
-      const headingCopy = document.createElement('div');
-      const eyebrow = document.createElement('span');
-      eyebrow.className = 'eyebrow';
-      eyebrow.textContent = phase === 'No canon' ? 'Fuera de las fases oficiales' : 'Clasificación de proyectos';
+      heading.className = 'project-phase-heading';
+      const headingTop = document.createElement('div');
+      headingTop.className = 'project-phase-heading-top';
+      const kicker = document.createElement('span');
+      kicker.className = 'eyebrow';
+      kicker.textContent = phase === 'No canon' ? 'FUERA DE LA CONTINUIDAD OFICIAL' : 'UNIVERSO CINEMATOGRÁFICO DEL CAOS';
+      const phaseNo = document.createElement('span');
+      phaseNo.className = 'project-phase-index';
+      phaseNo.textContent = phase === 'No canon' ? 'ARCHIVO / EXTRA' : String(phaseIndex + 1).padStart(2, '0') + ' / 03';
+      headingTop.append(kicker, phaseNo);
       const title = document.createElement('h2');
-      title.className = 'title';
-      title.style.cssText = 'margin-top:12px;font-size:clamp(1.7rem,3vw,2.7rem)';
       title.textContent = phase;
-      headingCopy.append(eyebrow, title);
-      heading.appendChild(headingCopy);
+      const description = document.createElement('p');
+      description.textContent = phase === 'No canon'
+        ? 'Experiencias independientes, colaboraciones y proyectos que forman parte del archivo del estudio.'
+        : 'Proyectos que comparten una etapa de desarrollo y una continuidad creativa.';
+      heading.append(headingTop, title, description);
 
-      const cardGrid = document.createElement('div');
-      cardGrid.className = 'grid-3 project-phase-grid';
-
-      items.forEach(project => {
-        const artwork = window.NS_PROJECT_ARTWORK?.[project.id] || project.artwork || '';
-        const original = window.NS_ORIGINAL_CONTENT?.[project.id];
-        const link = document.createElement('a');
-        link.className = 'card project-card reveal';
-        link.href = pageRoutes[project.id] || project.route || `proyecto.html?id=${encodeURIComponent(project.id)}`;
-        link.dataset.phase = phase;
-        link.dataset.status = project.status || '';
-        link.dataset.projectId = project.id;
-        link.dataset.editorSelectable = 'project-card';
-
-        const media = document.createElement('div');
-        media.className = 'card-media' + (artwork ? ' has-image' : '');
-        if (artwork) {
-          const image = document.createElement('img');
-          image.className = 'card-media-img';
-          image.src = artwork;
-          image.alt = 'Portada de ' + (project.name || 'proyecto');
-          image.dataset.nsProjectImage = project.id;
-          image.loading = 'lazy';
-          image.onerror = () => { image.style.display = 'none'; };
-          media.appendChild(image);
-        }
-
-        const number = document.createElement('span');
-        number.className = 'card-index';
-        number.textContent = String(++index).padStart(2, '0');
-        media.appendChild(number);
-
-        const body = document.createElement('div');
-        body.className = 'card-body';
-
-        const status = document.createElement('span');
-        status.className = 'pill' + (/próx|activo|desarrollo|anunciado/i.test(project.status || '') ? ' upcoming' : '');
-        status.textContent = project.status || '';
-
-        const name = document.createElement('h3');
-        name.style.marginTop = '14px';
-        name.textContent = project.name || 'Proyecto';
-
-        const description = document.createElement('p');
-        description.textContent = original?.summary || project.summary || '';
-
-        const meta = document.createElement('div');
-        meta.className = 'card-meta';
-        const type = document.createElement('span');
-        type.textContent = phase + ' · ' + (project.type || 'Proyecto');
-        const year = document.createElement('span');
-        year.textContent = (project.year || '') + ' ↗';
-        meta.append(type, year);
-
-        body.append(status, name, description, meta);
-        link.append(media, body);
-        cardGrid.appendChild(link);
-      });
-
-      section.append(heading, cardGrid);
+      const layout = document.createElement('div');
+      layout.className = 'project-phase-layout';
+      const lead = createCard(items[0], phase, ++index, true);
+      layout.appendChild(lead);
+      if (items.length > 1) {
+        const support = document.createElement('div');
+        support.className = 'project-phase-grid';
+        items.slice(1).forEach(project => support.appendChild(createCard(project, phase, ++index, false)));
+        layout.appendChild(support);
+      }
+      section.append(heading, layout);
       container.appendChild(section);
     });
 
     const countLabel = document.querySelector('[data-project-count]');
-    if (countLabel) countLabel.textContent = `Archivo completo · ${index} proyectos`;
-
+    if (countLabel) countLabel.textContent = `${index} proyectos en el archivo`;
     container.querySelectorAll('.reveal').forEach(card => card.classList.add('in'));
     window.NSApplyProjectArtwork?.(document);
     document.dispatchEvent(new Event('projects-rendered'));
