@@ -1,4 +1,4 @@
-@import url("/assets/site-consistency.css?v=20261219-footer-isologo");
+@import url("/assets/site-consistency.css?v=20261219-header-isologo");
 /* NegativeStudios — shared footer */
 .ns-site-footer{
   margin-top:96px;
@@ -97,9 +97,10 @@
 }
 
 
-/* El isologo tiene un uso de identidad reservado en el footer. */
-.brand img{display:none!important}
-.brand{gap:0!important}
+/* El isologo acompaña al nombre en navegación y footer. */
+.brand{display:flex!important;align-items:center!important;gap:10px!important;min-width:0!important}
+.brand img{display:block!important;flex:0 0 36px!important;width:36px!important;height:36px!important;max-width:36px!important;object-fit:contain!important}
+
 .ns-footer-brand{display:flex!important;align-items:center!important;gap:14px!important;min-width:0!important}
 .ns-footer-brand img{display:block!important;flex:0 0 64px!important;width:64px!important;height:64px!important;max-width:64px!important;object-fit:contain!important}
 .ns-footer-brand span{display:block!important;font-size:1.85rem!important;line-height:.9!important;letter-spacing:.035em!important}
@@ -108,3 +109,8 @@
   .ns-footer-brand img{flex-basis:58px!important;width:58px!important;height:58px!important}
   .ns-footer-brand span{font-size:1.62rem!important}
 }
+
+/* Marca del encabezado: isologo visible junto al nombre en todas las resoluciones. */
+.nav .brand{display:flex!important;align-items:center!important;gap:10px!important;min-width:0!important}
+.nav .brand img{display:block!important;visibility:visible!important;opacity:1!important;flex:0 0 36px!important;width:36px!important;height:36px!important;max-width:36px!important;object-fit:contain!important}
+@media(max-width:420px){.nav .brand{gap:8px!important}.nav .brand img{flex-basis:32px!important;width:32px!important;height:32px!important;max-width:32px!important}}

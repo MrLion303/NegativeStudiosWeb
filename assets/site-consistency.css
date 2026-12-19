@@ -708,9 +708,7 @@ h1,h2,h3,h4,.display,.title,.nmc-title,.project-detail-heading,.project-detail-d
 }
 
 
-/* El isotipo no se duplica en la navegación; el footer lo usa como firma de marca. */
-.brand img{display:none!important}
-.brand{gap:0!important}
+/* El isotipo se conserva tanto en navegación como en la firma del footer. */
 
 
 /* Evita que el extremo derecho del eslogan quede recortado en pantallas estrechas. */
