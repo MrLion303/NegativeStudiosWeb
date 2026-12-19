@@ -569,8 +569,8 @@ html:has(#nmcPage) .project-gallery-card{border-top-color:#9065ff!important}
 .project-card-number{position:absolute;z-index:2;top:17px;left:17px;padding:7px 10px;border:1px solid rgba(255,255,255,.22);border-radius:9px;background:rgba(7,10,22,.6);color:white;font-size:.7rem;font-weight:800;backdrop-filter:blur(10px)}
 .project-card-copy{display:flex;flex-direction:column;gap:12px;padding:22px}
 .project-card-overline{display:flex;justify-content:space-between;gap:12px;align-items:center;color:#8995b1;font-size:.66rem;letter-spacing:.04em}
-.project-card-status{color:var(--ns-project-accent,var(--ns-purple-soft));font-weight:800;text-transform:uppercase}
-.project-card-status.is-upcoming{color:var(--ns-project-accent,var(--ns-cyan))}
+ .project-card-status{color:var(--ns-card-accent,var(--ns-purple-soft));font-weight:800;text-transform:uppercase}
+.project-card-status.is-upcoming{color:var(--ns-card-accent,var(--ns-cyan))}
 .project-card-copy h3{font-family:Sora,sans-serif;font-size:clamp(1.45rem,2.2vw,2.1rem);line-height:1.08;letter-spacing:-.045em;margin:0}
 .project-card-copy p{font-size:.88rem;line-height:1.65;color:#9da8c1;margin:0}
 .project-card-bottom{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:auto;padding-top:13px;border-top:1px solid rgba(167,139,250,.14);color:#7f8ba7;font-size:.72rem}
@@ -759,3 +759,11 @@ html:has(#nmcPage) .project-gallery-card{border-top-color:#9065ff!important}
   .project-detail-actions .btn{width:100%;justify-content:center}
   .project-archive-index-phases{grid-template-columns:repeat(2,1fr)}
 }
+
+/* Project cards inherit their own title accent, not the global brand accent. */
+.project-card[data-project-id="overland"],.project-card[data-project-id="proyecto-y"]{--ns-card-accent:#f0c943}
+.project-card[data-project-id="pdc-rebirth"],.project-card[data-project-id="pc-rebirth"],.project-card[data-project-id="pdc-final-chapter"],.project-card[data-project-id="permamuerte"]{--ns-card-accent:#b85a6b}
+.project-card[data-project-id="parasites"]{--ns-card-accent:#e33b42}
+.project-card[data-project-id="negativemc"],.project-card[data-project-id="negativemc-2"],.project-card[data-project-id="negativemc-ep3"]{--ns-card-accent:#9065ff}
+.project-card[data-project-id="proyecto-x"]{--ns-card-accent:#62d9b0}
+.project-card[data-project-id="negative-awards"]{--ns-card-accent:#d7ad55}
