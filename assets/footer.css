@@ -1,3 +1,4 @@
+@import url("/assets/site-consistency.css?v=20261219-universal-layout");
 /* NegativeStudios — shared footer */
 .ns-site-footer{
   margin-top:96px;
@@ -45,4 +46,52 @@
 @media(max-width:360px){
   .ns-footer-main{grid-template-columns:1fr}
   .ns-footer-brand{grid-column:auto}
+}
+
+/* Footer único del estudio: mismas proporciones y enlaces en todas las páginas. */
+.ns-site-footer{
+  display:block!important;
+  width:100%!important;
+  margin:clamp(64px,8vw,100px) 0 0!important;
+  padding:38px 0 26px!important;
+  background:#1a1a1a!important;
+  color:#fff!important;
+  border:0!important;
+  border-top:1px solid #343434!important;
+  box-sizing:border-box!important;
+  overflow:visible!important;
+}
+.ns-site-footer *{box-sizing:border-box!important}
+.ns-footer-shell{width:min(1160px,calc(100% - 48px))!important;max-width:1160px!important;margin:0 auto!important}
+.ns-footer-main{display:grid!important;grid-template-columns:minmax(0,1.65fr) repeat(3,minmax(0,.8fr))!important;gap:clamp(24px,4vw,54px)!important;align-items:start!important;padding:0 14px 34px!important}
+.ns-footer-brand,.ns-footer-column{min-width:0!important}
+.ns-footer-brand{display:flex!important;align-items:center!important;gap:12px!important;margin:0!important;color:#fff!important;text-decoration:none!important}
+.ns-footer-brand img{display:block!important;flex:0 0 74px!important;width:74px!important;height:74px!important;max-width:74px!important;object-fit:contain!important}
+.ns-footer-brand span{font-size:1.7rem!important;line-height:.88!important;letter-spacing:.018em!important;overflow-wrap:normal!important;white-space:normal!important}
+.ns-footer-column h4{margin:1px 0 22px!important;color:#14f3f1!important;font-size:1.05rem!important;font-weight:600!important;letter-spacing:.02em!important;text-transform:uppercase!important}
+.ns-footer-column a{display:block!important;width:max-content!important;max-width:100%!important;margin:0 0 11px!important;color:#fff!important;font-size:.95rem!important;line-height:1.4!important;text-decoration:underline!important;text-underline-offset:2px!important;overflow-wrap:anywhere!important}
+.ns-footer-divider{height:2px!important;background:#494949!important;margin:0 0 26px!important}
+.ns-footer-bottom{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:24px!important;padding:0 42px!important;min-width:0!important}
+.ns-footer-bottom p{margin:0!important;color:#fff!important;font-size:.76rem!important;font-weight:700!important;line-height:1.55!important;overflow-wrap:anywhere!important}
+.ns-footer-bottom p a{display:inline!important;color:#14f3f1!important;text-decoration:none!important}
+.ns-footer-socials{display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:14px!important;flex-wrap:wrap!important;min-width:0!important}
+.ns-footer-socials a{display:grid!important;place-items:center!important;width:25px!important;height:25px!important;flex:0 0 25px!important;margin:0!important;opacity:.98!important}
+.ns-footer-socials img{display:block!important;width:23px!important;height:23px!important;max-width:23px!important;object-fit:contain!important}
+@media(max-width:900px){
+  .ns-footer-main{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:30px 38px!important}
+  .ns-footer-brand{grid-column:1/-1!important}
+  .ns-footer-bottom{padding:0 14px!important;align-items:flex-start!important}
+}
+@media(max-width:620px){
+  .ns-site-footer{margin-top:64px!important;padding:30px 0 24px!important}
+  .ns-footer-shell{width:calc(100% - 36px)!important}
+  .ns-footer-main{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:25px 20px!important;padding:0 4px 28px!important}
+  .ns-footer-column h4{margin-bottom:15px!important;font-size:.98rem!important}
+  .ns-footer-column a{font-size:.9rem!important;margin-bottom:10px!important}
+  .ns-footer-bottom{padding:0 4px!important;flex-direction:column!important;align-items:flex-start!important;gap:20px!important}
+  .ns-footer-socials{justify-content:flex-start!important;gap:14px!important}
+}
+@media(max-width:360px){
+  .ns-footer-main{grid-template-columns:1fr!important}
+  .ns-footer-brand{grid-column:auto!important}
 }

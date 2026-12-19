@@ -273,3 +273,57 @@
  .community-post--detail{padding:16px}
  .community-post--detail .community-post-body{font-size:1rem}
 }
+
+
+/* Texto de publicaciones: evita que el formato enriquecido comprima o corte renglones. */
+.community-page,.forum-layout,.forum-main,.community-feed,.community-post,.community-post-head,
+.community-post-who,.community-post-body,.community-post-reply,.community-post-reply-body,
+.community-post-reply-head,.community-notification-copy{min-width:0!important;max-width:100%}
+.community-page{width:min(calc(100% - 32px),1120px)!important}
+.forum-layout{grid-template-columns:minmax(0,1fr) 290px!important;align-items:start!important}
+.community-post{width:100%!important;overflow:visible!important}
+.community-post-head{flex-wrap:wrap!important}
+.community-post-who{flex:1 1 180px!important}
+.community-post-body{
+  display:block!important;
+  width:100%!important;
+  max-width:100%!important;
+  margin-top:15px!important;
+  color:#e5eef8!important;
+  font-size:1rem!important;
+  line-height:1.68!important;
+  white-space:pre-wrap!important;
+  overflow-wrap:anywhere!important;
+  word-break:normal!important;
+  overflow:visible!important;
+}
+.community-post-body p,.community-post-body div,.community-post-body span,.community-post-body strong,
+.community-post-body em,.community-post-body a,.community-post-body li,.community-post-body blockquote{
+  max-width:100%!important;
+  overflow-wrap:anywhere!important;
+  word-break:normal!important;
+  line-height:1.58!important;
+}
+.community-post-body [style*="font-size"]{line-height:1.58!important}
+.community-post-body img,.community-post-body video,.community-post-body iframe{
+  display:block!important;
+  max-width:100%!important;
+  height:auto!important;
+}
+.community-post-body pre,.community-post-body code{
+  max-width:100%!important;
+  white-space:pre-wrap!important;
+  overflow-wrap:anywhere!important;
+}
+.community-post-body table{display:block!important;max-width:100%!important;overflow-x:auto!important}
+.community-post-image{width:auto!important;height:auto!important;max-width:100%!important;max-height:560px!important;object-fit:contain!important}
+.community-post-reply-text{max-width:100%!important;white-space:pre-wrap!important;overflow-wrap:anywhere!important;word-break:normal!important;line-height:1.62!important}
+.community-post-meta,.community-name-line{min-width:0!important;max-width:100%!important;flex-wrap:wrap!important}
+@media(max-width:900px){.forum-layout{grid-template-columns:minmax(0,1fr)!important}.forum-sidebar{position:static!important}}
+@media(max-width:620px){
+ .community-page{width:calc(100% - 24px)!important;padding-top:30px!important}
+ .community-post{padding:14px!important}
+ .community-post-body{font-size:.96rem!important;line-height:1.65!important}
+ .community-post-body [style*="font-size"]{font-size:inherit!important;line-height:1.55!important}
+ .community-post-image{max-height:420px!important}
+}
