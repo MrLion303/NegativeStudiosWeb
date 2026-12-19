@@ -135,7 +135,6 @@ function visualSections(){
   const visualCard=(item,index,group)=>{
     const source=href(item[0]);
     const label=esc(item[1]||'Recurso visual');
-    const preserveDetails=/mapa|map|pase de batalla|inventario|captura|plano|estad[ií]stica|producci|contenido del juego/i.test((group.title||'')+' '+label);
     const fit='contain';
     const backdrop=source.replace(/'/g,'%27').replace(/\\/g,'%5C');
     return `<figure class="project-visual-card"><button class="project-gallery-zoom" type="button" style="--gallery-backdrop:url('${backdrop}');--gallery-fit:${fit}" data-gallery-open data-gallery-src="${source}" data-gallery-caption="${label}" aria-label="Ampliar: ${label}"><img src="${source}" alt="${label}" loading="lazy" decoding="async"><span class="project-gallery-zoom-indicator" aria-hidden="true">↗</span></button><figcaption><span class="project-visual-index">${String(index+1).padStart(2,'0')}</span><span class="project-visual-caption">${label}</span></figcaption></figure>`;
