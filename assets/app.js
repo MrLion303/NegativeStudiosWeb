@@ -1,7 +1,7 @@
 document.addEventListener('DOMContentLoaded',()=>{
   document.documentElement.classList.remove('ns-loading');document.documentElement.classList.add('ns-ready');if(!document.querySelector('script[src*="dev-runtime.js"]')){const ds=document.createElement('script');ds.src='assets/dev-runtime.js?v=9';document.head.appendChild(ds)}
   const appScript=document.querySelector('script[src*="assets/app.js"]');if(!document.querySelector('script[data-ns-tab-resume]')){const resumeScript=document.createElement('script');resumeScript.src=new URL('tab-resume.js?v=20261020a',appScript?.src||location.href).href;resumeScript.dataset.nsTabResume='true';document.head.appendChild(resumeScript)}const actionLayout=document.createElement('link');actionLayout.rel='stylesheet';actionLayout.href=new URL('action-layout.css?v=20261023b',appScript?.src||location.href).href;document.head.appendChild(actionLayout);
-  const VERSION='20261219-experience-rework';
+  const VERSION='20261219-universal-layout';
   const projectArtworkReady=window.NS_PROJECT_ARTWORK_READY||new Promise(resolve=>{const script=document.createElement('script');script.src='assets/project-artwork.js?v=20261219-experience-rework';script.onload=()=>Promise.resolve(window.NS_PROJECT_ARTWORK_READY).then(resolve);script.onerror=resolve;document.head.appendChild(script)});
   const icon=document.querySelector('link[rel="icon"]');if(icon)icon.href='assets/media/brand-icon.webp';
   if(!document.querySelector('link[href^="assets/extras.css"]')){const s=document.createElement('link');s.rel='stylesheet';s.href=`assets/extras.css?v=${VERSION}`;document.head.appendChild(s)}
@@ -9,19 +9,34 @@ document.addEventListener('DOMContentLoaded',()=>{
   if(!document.querySelector('link[href*="studio-wide.css"]')){const s=document.createElement('link');s.rel='stylesheet';s.href=`assets/studio-wide.css?v=${VERSION}`;document.head.appendChild(s)}
   document.querySelectorAll('.brand img').forEach(img=>{img.src='assets/media/brand-logo.webp';img.alt='NegativeStudios'});
 
-  const socials=[
-    ['YouTube','https://www.youtube.com/@NegativeStudios_','https://cdn.simpleicons.org/youtube/ffffff'],
-    ['X / Twitter','https://x.com/StudiosNegative','https://cdn.simpleicons.org/x/ffffff'],
-    ['Patreon','https://www.patreon.com/NegativeStudios','https://cdn.simpleicons.org/patreon/ffffff'],
-    ['Discord','https://discord.gg/nKxBA7qzAU','https://cdn.simpleicons.org/discord/ffffff'],
-    ['Instagram','https://www.instagram.com/negativestudios_/?hl=es','https://cdn.simpleicons.org/instagram/ffffff'],
-    ['Spotify','https://open.spotify.com/intl-es/artist/6oYt0nvLVZoTrGCe9XXbcO?si=XOCONaPLQNiIi954FPzqrA','https://cdn.simpleicons.org/spotify/ffffff'],
-    ['Facebook','https://www.facebook.com/NegativeStudios','https://cdn.simpleicons.org/facebook/ffffff'],
-    ['Roblox','https://www.roblox.com/search/groups?keyword=NegativeStudios','https://cdn.simpleicons.org/roblox/ffffff']
-  ];
-  const socialIcons=(className='footer-social-icons')=>`<div class="${className}">${socials.map(([name,url,img])=>`<a href="${url}" target="_blank" rel="noreferrer" aria-label="${name}" title="${name}"><img src="${img}" alt="" loading="lazy"></a>`).join('')}</div>`;
-  const footerHTML=()=>`<footer class="footer banned-footer"><div class="container banned-footer-inner"><div class="banned-footer-top"><a class="footer-wordmark" href="index.html"><img src="assets/media/brand-logo.webp" alt="NegativeStudios"><span><b>NEGATIVE</b><br>STUDIOS<sup>®</sup></span></a><div class="footer-column"><h4>NOSOTROS</h4><a href="acerca.html">Sobre nosotros</a><a href="colaboradores.html">Colaboradores</a><a href="contacto.html">Contacto</a></div><div class="footer-column"><h4>LEGAL</h4><a href="legal.html#terminos">Términos &amp;<br>Condiciones</a><a href="legal.html#privacidad">Política de<br>Privacidad</a></div><div class="footer-column"><h4>COMMUNITY</h4><a href="https://discord.gg/nKxBA7qzAU" target="_blank" rel="noreferrer">Discord</a></div></div><div class="banned-footer-divider"></div><div class="banned-footer-bottom"><p>© Todos los derechos reservados. <a href="index.html">NegativeStudios</a>. Vigente desde 2022.</p>${socialIcons()}</div></div></footer>`;
-  const footer=document.querySelector('.footer');if(footer)footer.outerHTML=footerHTML();
+  const footerHTML=()=>`<footer class="ns-site-footer">
+  <div class="ns-footer-shell">
+    <div class="ns-footer-main">
+      <a class="ns-footer-brand" href="/index.html" aria-label="NegativeStudios, inicio"><img src="/assets/media/brand-logo.webp" alt=""><span><b>NEGATIVE</b><br>STUDIOS<sup>®</sup></span></a>
+      <div class="ns-footer-column"><h4>NOSOTROS</h4><a href="/acerca.html">Sobre nosotros</a><a href="/colaboradores.html">Colaboradores</a><a href="/contacto.html">Contacto</a></div>
+      <div class="ns-footer-column"><h4>LEGAL</h4><a href="/legal.html#terminos">Términos &amp;<br>Condiciones</a><a href="/legal.html#privacidad">Política de<br>Privacidad</a></div>
+      <div class="ns-footer-column"><h4>COMMUNITY</h4><a href="https://discord.gg/nKxBA7qzAU" target="_blank" rel="noreferrer">Discord</a></div>
+    </div>
+    <div class="ns-footer-divider"></div>
+    <div class="ns-footer-bottom">
+      <p>© Todos los derechos reservados. <a href="/index.html">NegativeStudios</a>. Vigente desde 2022.</p>
+      <nav class="ns-footer-socials" aria-label="Redes sociales">
+        <a href="https://www.youtube.com/@NegativeStudios" target="_blank" rel="noreferrer" title="YouTube" aria-label="YouTube"><img src="https://cdn.simpleicons.org/youtube/ffffff" alt="" loading="lazy"></a>
+        <a href="https://x.com/StudiosNegative" target="_blank" rel="noreferrer" title="X" aria-label="X"><img src="https://cdn.simpleicons.org/x/ffffff" alt="" loading="lazy"></a>
+        <a href="https://www.patreon.com/NegativeStudios" target="_blank" rel="noreferrer" title="Patreon" aria-label="Patreon"><img src="https://cdn.simpleicons.org/patreon/ffffff" alt="" loading="lazy"></a>
+        <a href="https://discord.gg/nKxBA7qzAU" target="_blank" rel="noreferrer" title="Discord" aria-label="Discord"><img src="https://cdn.simpleicons.org/discord/ffffff" alt="" loading="lazy"></a>
+        <a href="https://www.instagram.com/negativestudios/" target="_blank" rel="noreferrer" title="Instagram" aria-label="Instagram"><img src="https://cdn.simpleicons.org/instagram/ffffff" alt="" loading="lazy"></a>
+        <a href="https://open.spotify.com/search/NegativeStudios" target="_blank" rel="noreferrer" title="Spotify" aria-label="Spotify"><img src="https://cdn.simpleicons.org/spotify/ffffff" alt="" loading="lazy"></a>
+        <a href="https://www.facebook.com/NegativeStudios" target="_blank" rel="noreferrer" title="Facebook" aria-label="Facebook"><img src="https://cdn.simpleicons.org/facebook/ffffff" alt="" loading="lazy"></a>
+        <a href="https://www.roblox.com/search/groups?keyword=NegativeStudios" target="_blank" rel="noreferrer" title="Roblox" aria-label="Roblox"><img src="https://cdn.simpleicons.org/roblox/ffffff" alt="" loading="lazy"></a>
+      </nav>
+    </div>
+  </div>
+</footer>`;
+  if(!document.querySelector('link[href*="footer.css"]')){const footerCss=document.createElement('link');footerCss.rel='stylesheet';footerCss.href='/assets/footer.css?v=20261219-universal-layout';document.head.appendChild(footerCss)}
+  const legacyFooter=document.querySelector('.footer:not(.ns-site-footer)');
+  if(legacyFooter)legacyFooter.outerHTML=footerHTML();
+  else if(!document.querySelector('.ns-site-footer')&&!document.querySelector('footer'))document.body.insertAdjacentHTML('beforeend',footerHTML());
 
   const oldCta=document.querySelector('.nav-cta');if(oldCta){const actions=document.createElement('div');actions.className='nav-actions';actions.innerHTML=`<a class="client-download" href="descargar.html"><span class="client-download-label">Descargar Negative Client</span><svg class="client-download-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M12 3v11"></path><path d="m7 10 5 5 5-5"></path><path d="M5 20h14"></path></svg></a>`;oldCta.replaceWith(actions)}
   const accountScript=document.createElement('script');

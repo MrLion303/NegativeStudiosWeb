@@ -402,10 +402,10 @@ h1,h2,h3,h4,.display,.title,.nmc-title,.project-detail-heading,.project-detail-d
   .home-project-shade{background:linear-gradient(90deg,rgba(4,6,15,.74),rgba(4,6,15,.14)),linear-gradient(0deg,rgba(4,6,15,.9),rgba(4,6,15,.08) 78%)!important}
 }
 @media(max-width:420px){
-  .home-project-track{aspect-ratio:3/4!important}
+  .home-project-track{aspect-ratio:16/9!important}
   .home-project-content{left:17px!important;right:17px!important;bottom:48px!important;max-height:calc(100% - 60px)!important}
   .home-project-content h3{font-size:clamp(1.8rem,8vw,2.6rem)!important}
-  .home-project-content p{-webkit-line-clamp:2!important}
+  .home-project-content p{-webkit-line-clamp:1!important}
 }
 @media(max-width:620px){.home-project-carousel{padding-bottom:62px!important}}
 @media(prefers-reduced-motion:reduce){.home-project-slide,.home-project-arrow,.home-project-dots button{transition:none!important;animation:none!important}}
