@@ -561,7 +561,7 @@ html:has(#nmcPage) .project-gallery-card{border-top-color:#9065ff!important}
 .project-phase-heading>p{max-width:370px;margin:0;color:#909bb5;font-size:.82rem;line-height:1.65;justify-self:end}
 .project-phase-layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(260px,.75fr);gap:18px;align-items:stretch}
 .project-card{display:grid;min-width:0;overflow:hidden;text-decoration:none!important;border:1px solid var(--ns-line);border-radius:23px;background:linear-gradient(145deg,#151b31,#0c1225);transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease}
-.project-card:hover{transform:translateY(-5px);border-color:var(--ns-project-accent,var(--ns-purple));box-shadow:0 28px 72px rgba(0,0,0,.28)}
+.project-card:hover{transform:translateY(-5px);border-color:var(--ns-card-accent,var(--ns-project-accent,var(--ns-purple)));box-shadow:0 28px 72px rgba(0,0,0,.28)}
 .project-card-visual{position:relative;min-width:0;overflow:hidden;background:#0b1020}
 .project-card-visual:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 58%,rgba(4,7,17,.65))}
 .project-card-visual img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
