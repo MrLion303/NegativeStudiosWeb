@@ -1,0 +1,5 @@
+Los .png llamados "principal" (quizá puedan ser otro formato, no necesariamente png) son las imagenes principales de cada proyecto, las cuales seran la imagen de cada uno de estos en todos lados.
+
+Dentro de casi todas las carpetas de cada proyecto estarán adjuntados sus respectivos videos de youtube del canal de youtube, esos videos tienen titulos que indican de lo que trata.
+
+En la carpeta de fondos de pantalla hay fondos de pantalla que fueron un regalo por el cuarto aniversario del estudio.
