@@ -712,3 +712,21 @@ h1,h2,h3,h4,.display,.title,.nmc-title,.project-detail-heading,.project-detail-d
 .brand img,.ns-footer-brand img{display:none!important}
 .brand{gap:0!important}
 .ns-footer-brand{gap:0!important}
+
+
+/* Evita que el extremo derecho del eslogan quede recortado en pantallas estrechas. */
+.home-cinematic-hero .display{
+  overflow:visible!important;
+  line-height:1.08!important;
+  padding: .10em .09em .13em!important;
+  margin-left:-.09em!important;
+  margin-right:-.09em!important;
+}
+.home-cinematic-hero .display .gradient-text{
+  display:inline-block!important;
+  max-width:100%!important;
+  padding:.06em .08em .12em!important;
+  margin:-.06em -.08em -.12em!important;
+  overflow:visible!important;
+  line-height:1.12!important;
+}
