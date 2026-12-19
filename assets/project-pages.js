@@ -79,7 +79,25 @@ const socials=[['YouTube','https://www.youtube.com/@NegativeStudios_','youtube']
 const socialNav=()=>`<div class="nav-actions"><a class="client-download" href="${navHref('descargar.html')}"><span class="client-download-label">Descargar Negative Client</span><svg class="client-download-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M12 3v11"></path><path d="m7 10 5 5 5-5"></path><path d="M5 20h14"></path></svg></a></div>`
 function nav(){return `<header class="nav"><div class="container nav-inner"><a class="brand" href="${navHref('index.html')}"><img src="${href('assets/media/brand-logo.webp')}" alt="NegativeStudios" width="40" height="40"><span>NegativeStudios</span></a><nav class="nav-links" id="navLinks"><a href="${navHref('index.html')}">Inicio</a><a class="active" href="${navHref('proyectos.html')}">Proyectos</a><a href="${navHref('anuncios.html')}">Anuncios</a><a href="${navHref('equipo.html')}">Equipo</a><a href="${navHref('acerca.html')}">Nosotros</a></nav>${socialNav()}<button class="menu-btn" aria-label="Abrir navegación" aria-controls="navLinks" aria-expanded="false">☰</button></div></header>`}
 function socialIcons(){return `<div class="footer-social-icons">${socials.map(([name,url,slug])=>`<a href="${url}" target="_blank" rel="noreferrer" title="${name}" aria-label="${name}"><img src="https://cdn.simpleicons.org/${slug}/ffffff" alt="" loading="lazy"></a>`).join('')}</div>`}
-function footer(){return `<footer class="footer banned-footer"><div class="container banned-footer-inner"><div class="banned-footer-top"><a class="footer-wordmark" href="${navHref('index.html')}"><img src="${href('assets/media/brand-logo.webp')}" alt="NegativeStudios"><span><b>NEGATIVE</b><br>STUDIOS<sup>®</sup></span></a><div class="footer-column"><h4>NOSOTROS</h4><a href="${navHref('acerca.html')}">Sobre nosotros</a><a href="${navHref('colaboradores.html')}">Colaboradores</a><a href="${navHref('contacto.html')}">Contacto</a></div><div class="footer-column"><h4>LEGAL</h4><a href="${navHref('legal.html#terminos')}">Términos &amp;<br>Condiciones</a><a href="${navHref('legal.html#privacidad')}">Política de<br>Privacidad</a></div><div class="footer-column"><h4>COMMUNITY</h4><a href="https://discord.gg/nKxBA7qzAU" target="_blank" rel="noreferrer">Discord</a></div></div><div class="banned-footer-divider"></div><div class="banned-footer-bottom"><p>© Todos los derechos reservados. <a href="${navHref('index.html')}">NegativeStudios</a>. Vigente desde 2022.</p>${socialIcons()}</div></div></footer>`}
+function footer(){return `<footer class="ns-site-footer">
+  <div class="ns-footer-shell"><div class="ns-footer-main">
+    <a class="ns-footer-brand" href="/index.html" aria-label="NegativeStudios, inicio"><img src="/assets/media/brand-logo.webp" alt=""><span><b>NEGATIVE</b><br>STUDIOS<sup>®</sup></span></a>
+    <div class="ns-footer-column"><h4>NOSOTROS</h4><a href="/acerca.html">Sobre nosotros</a><a href="/colaboradores.html">Colaboradores</a><a href="/contacto.html">Contacto</a></div>
+    <div class="ns-footer-column"><h4>LEGAL</h4><a href="/legal.html#terminos">Términos &amp;<br>Condiciones</a><a href="/legal.html#privacidad">Política de<br>Privacidad</a></div>
+    <div class="ns-footer-column"><h4>COMMUNITY</h4><a href="https://discord.gg/nKxBA7qzAU" target="_blank" rel="noreferrer">Discord</a></div>
+  </div><div class="ns-footer-divider"></div><div class="ns-footer-bottom">
+    <p>© Todos los derechos reservados. <a href="/index.html">NegativeStudios</a>. Vigente desde 2022.</p>
+    <nav class="ns-footer-socials" aria-label="Redes sociales">
+      <a href="https://www.youtube.com/@NegativeStudios" target="_blank" rel="noreferrer" title="YouTube" aria-label="YouTube"><img src="https://cdn.simpleicons.org/youtube/ffffff" alt="" loading="lazy"></a>
+      <a href="https://x.com/StudiosNegative" target="_blank" rel="noreferrer" title="X" aria-label="X"><img src="https://cdn.simpleicons.org/x/ffffff" alt="" loading="lazy"></a>
+      <a href="https://www.patreon.com/NegativeStudios" target="_blank" rel="noreferrer" title="Patreon" aria-label="Patreon"><img src="https://cdn.simpleicons.org/patreon/ffffff" alt="" loading="lazy"></a>
+      <a href="https://discord.gg/nKxBA7qzAU" target="_blank" rel="noreferrer" title="Discord" aria-label="Discord"><img src="https://cdn.simpleicons.org/discord/ffffff" alt="" loading="lazy"></a>
+      <a href="https://www.instagram.com/negativestudios/" target="_blank" rel="noreferrer" title="Instagram" aria-label="Instagram"><img src="https://cdn.simpleicons.org/instagram/ffffff" alt="" loading="lazy"></a>
+      <a href="https://open.spotify.com/search/NegativeStudios" target="_blank" rel="noreferrer" title="Spotify" aria-label="Spotify"><img src="https://cdn.simpleicons.org/spotify/ffffff" alt="" loading="lazy"></a>
+      <a href="https://www.facebook.com/NegativeStudios" target="_blank" rel="noreferrer" title="Facebook" aria-label="Facebook"><img src="https://cdn.simpleicons.org/facebook/ffffff" alt="" loading="lazy"></a>
+      <a href="https://www.roblox.com/search/groups?keyword=NegativeStudios" target="_blank" rel="noreferrer" title="Roblox" aria-label="Roblox"><img src="https://cdn.simpleicons.org/roblox/ffffff" alt="" loading="lazy"></a>
+    </nav></div></div>
+</footer>`}
 function media(){const image=window.NS_PROJECT_ARTWORK?.[key]||'';const cls=image?'project-media-frame':'project-media-frame project-media-fallback';return `<div class="project-media-frame project-detail-art ${image?'':'project-media-fallback'}">${image?`<img data-ns-project-image="${key}" src="${href(image)}" alt="Portada de ${esc(p.title)}" fetchpriority="high">`:''}<div class="project-media-caption"><span class="pill">${esc(p.label)}</span></div><span class="project-art-index">NEGATIVE / ${esc(key.toUpperCase())}</span></div>`}
 function getVisualGroups(){
   if(Array.isArray(p.visualGroups)&&p.visualGroups.length)return p.visualGroups;
@@ -101,15 +119,15 @@ function getVisualGroups(){
 function visualSections(){
   const groups=getVisualGroups();
   if(!groups.length)return '';
-  const visualCard=(item,index)=>'<figure class="project-visual-card"><div class="project-visual-frame"><img src="'+href(item[0])+'" alt="'+esc(item[1]||'Recurso visual')+'" loading="lazy" decoding="async"></div><figcaption><span>'+String(index+1).padStart(2,'0')+'</span>'+esc(item[1]||'Recurso visual')+'</figcaption></figure>';
+  const visualCard=(item,index)=>{
+    const source=href(item[0]);
+    const label=esc(item[1]||'Recurso visual');
+    return '<figure class="project-visual-card"><button class="project-gallery-zoom" type="button" data-gallery-open data-gallery-src="'+source+'" data-gallery-caption="'+label+'" aria-label="Ampliar: '+label+'"><img src="'+source+'" alt="'+label+'" loading="lazy" decoding="async"><span class="project-gallery-zoom-indicator" aria-hidden="true">↗</span></button><figcaption><span>'+String(index+1).padStart(2,'0')+'</span>'+label+'</figcaption></figure>';
+  };
   return '<section class="project-visual-collection" id="projectVisuals" aria-label="Imágenes, mapas y material visual">'+groups.map((group,groupIndex)=>{
     const items=group.items||[];
     if(!items.length)return '';
-    const isCarousel=Boolean(group.carousel)||((group.title||'').toLowerCase().includes('teaser')&&items.length>1);
-    const contents=isCarousel
-      ? '<div class="project-visual-carousel" data-project-media-carousel tabindex="0"><div class="project-visual-viewport"><div class="project-visual-track" data-project-media-track>'+items.map((item,index)=>'<figure class="project-visual-slide"><div class="project-visual-frame"><img src="'+href(item[0])+'" alt="'+esc(item[1]||'Recurso visual')+'" loading="lazy" decoding="async"></div><figcaption><span>'+String(index+1).padStart(2,'0')+'</span>'+esc(item[1]||'Recurso visual')+'</figcaption></figure>').join('')+'</div></div><div class="project-visual-controls"><button type="button" data-project-media-prev aria-label="Imagen anterior">‹</button><div class="project-visual-dots" aria-label="Seleccionar imagen">'+items.map((_,index)=>'<button type="button" data-project-media-dot="'+index+'" aria-label="Ir a la imagen '+(index+1)+'"></button>').join('')+'</div><button type="button" data-project-media-next aria-label="Imagen siguiente">›</button></div></div>'
-      : '<div class="project-visual-grid">'+items.map(visualCard).join('')+'</div>';
-    return '<section class="project-visual-group" id="project-visual-'+(groupIndex+1)+'"><header class="project-visual-heading"><span class="eyebrow">ARCHIVO VISUAL / '+String(groupIndex+1).padStart(2,'0')+'</span><h2>'+esc(group.title||'Material visual')+'</h2>'+(group.description?'<p>'+esc(group.description)+'</p>':'')+'</header>'+contents+'</section>';
+    return '<section class="project-visual-group" id="project-visual-'+(groupIndex+1)+'"><header class="project-visual-heading"><span class="eyebrow">ARCHIVO VISUAL / '+String(groupIndex+1).padStart(2,'0')+'</span><h2>'+esc(group.title||'Material visual')+'</h2>'+(group.description?'<p>'+esc(group.description)+'</p>':'')+'</header><div class="project-visual-grid project-masonry-gallery">'+items.map(visualCard).join('')+'</div></section>';
   }).join('')+'</section>';
 }
 function getVideoGroups(){
@@ -446,50 +464,44 @@ const PROJECT_DECKS={
   permamuerte:'La colección de ediciones de Permadeath Casual y su evolución como experiencia hardcore.',
   'pdc-final-chapter':'La tercera edición de Permadeath Casual, con cambios de dificultad originales cada cinco días.'
 };
-function initProjectMediaCarousels(){
-  document.querySelectorAll('[data-project-media-carousel]').forEach(carousel=>{
-    if(carousel.dataset.ready==='true')return;
-    const track=carousel.querySelector('[data-project-media-track]');
-    const dots=Array.from(carousel.querySelectorAll('[data-project-media-dot]'));
-    const previous=carousel.querySelector('[data-project-media-prev]');
-    const next=carousel.querySelector('[data-project-media-next]');
-    if(!track)return;
-    const slides=Array.from(track.children);
-    if(!slides.length)return;
-    carousel.dataset.ready='true';
-    let active=0,startX=0,startY=0,dragging=false,suppressClick=false;
-    const render=()=>{
-      track.style.transform='translate3d(-'+(active*100)+'%,0,0)';
-      slides.forEach((slide,index)=>slide.setAttribute('aria-hidden',index===active?'false':'true'));
-      dots.forEach((dot,index)=>{dot.classList.toggle('is-active',index===active);dot.setAttribute('aria-current',index===active?'true':'false')});
-      if(previous)previous.disabled=slides.length<2;
-      if(next)next.disabled=slides.length<2;
-    };
-    const move=direction=>{if(slides.length<2)return;active=(active+direction+slides.length)%slides.length;render()};
-    previous?.addEventListener('click',()=>move(-1));
-    next?.addEventListener('click',()=>move(1));
-    dots.forEach((dot,index)=>dot.addEventListener('click',()=>{active=index;render()}));
-    carousel.addEventListener('pointerdown',event=>{if(event.pointerType==='mouse'&&event.button!==0)return;startX=event.clientX;startY=event.clientY;dragging=true});
-    carousel.addEventListener('pointerup',event=>{
-      if(!dragging)return;dragging=false;
-      const dx=event.clientX-startX,dy=event.clientY-startY;
-      if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)){move(dx<0?1:-1);suppressClick=true;window.setTimeout(()=>{suppressClick=false},0)}
-    });
-    carousel.addEventListener('pointercancel',()=>{dragging=false});
-    carousel.addEventListener('click',event=>{if(suppressClick){event.preventDefault();event.stopPropagation();suppressClick=false}},true);
-    carousel.addEventListener('keydown',event=>{if(event.key==='ArrowLeft'){event.preventDefault();move(-1)}else if(event.key==='ArrowRight'){event.preventDefault();move(1)}});
-    render();
+function initProjectGalleryViewer(){
+  if(window.NS_GALLERY_VIEWER_READY)return;
+  window.NS_GALLERY_VIEWER_READY=true;
+  const dialog=document.createElement('dialog');
+  dialog.className='ns-gallery-viewer';
+  dialog.setAttribute('aria-label','Vista ampliada de la imagen');
+  dialog.innerHTML='<button class="ns-gallery-viewer-close" type="button" aria-label="Cerrar imagen" data-gallery-close>×</button><figure><img alt=""><figcaption></figcaption></figure>';
+  document.body.appendChild(dialog);
+  const image=dialog.querySelector('img');
+  const caption=dialog.querySelector('figcaption');
+  document.addEventListener('click',event=>{
+    const trigger=event.target.closest('[data-gallery-open]');
+    if(trigger){
+      event.preventDefault();
+      const source=trigger.getAttribute('data-gallery-src')||trigger.querySelector('img')?.src||'';
+      const preview=trigger.querySelector('img');
+      image.src=source;
+      image.alt=preview?.alt||'Imagen del proyecto';
+      caption.textContent=trigger.getAttribute('data-gallery-caption')||image.alt;
+      if(typeof dialog.showModal==='function'){try{dialog.showModal()}catch{dialog.setAttribute('open','')}}
+      else dialog.setAttribute('open','');
+      return;
+    }
+    if(event.target===dialog&&dialog.open)dialog.close();
+    if(event.target.closest('[data-gallery-close]'))dialog.close();
   });
+  dialog.addEventListener('click',event=>{if(event.target===dialog&&dialog.open)dialog.close()});
 }
 function projectHero(){const deck=PROJECT_DECKS[key]||'Una experiencia creada dentro del archivo de proyectos de NegativeStudios.';const secondary=getVideoGroups().length?'#projectVideos':getVisualGroups().length?'#projectVisuals':'#projectOverview';const secondaryLabel=getVideoGroups().length?'Ver tráilers y eventos':'Explorar imágenes';return `<section class="project-detail-hero"><div class="container project-detail-hero-grid"><div class="project-detail-heading"><div class="nmc-breadcrumb"><a href="${navHref('proyectos.html')}">Proyectos</a><span>›</span><span>${esc(p.title)}</span></div><span class="eyebrow">${esc(p.label)}</span><h1 class="display nmc-title">${esc(p.title)}</h1><p class="project-detail-deck">${esc(deck)}</p><div class="project-detail-actions"><a class="btn primary" href="#projectOverview">Conocer el proyecto <span aria-hidden="true">↓</span></a><a class="btn ghost" href="${secondary}">${secondaryLabel} <span aria-hidden="true">↗</span></a></div></div><div class="project-detail-visual-wrap">${media()}</div></div><div class="container"><div class="project-detail-data"><span><small>CLASIFICACIÓN</small><b>${esc(p.label.replace('Proyecto · ','').replace(' · ',' / '))}</b></span><span><small>MATERIAL VISUAL</small><b>${getVisualGroups().reduce((count,group)=>count+(group.items?.length||0),0)} recursos</b></span><span><small>VIDEOS OFICIALES</small><b>${getVideoGroups().reduce((count,group)=>count+(group.items?.length||0),0)} piezas</b></span><span><small>NEGATIVE STUDIOS</small><b>Archivo de proyectos ↗</b></span></div></div></section>`}
 function projectOutline(){const items=[['Resumen','#projectOverview']];if(key==='overland')items.push(['Progreso de desarrollo','#overlandProgressTitle'],['Cuenta regresiva','#overlandCountdownTitle']);if(getVisualGroups().length)items.push(['Imágenes y mapas','#projectVisuals']);if(getVideoGroups().length)items.push(['Tráilers y eventos','#projectVideos']);if(p.links?.length)items.push(['Enlaces relacionados','#projectLinks']);items.push(['Comentarios','#projectComments']);return '<nav class="project-outline"><span class="eyebrow">EN ESTA PÁGINA</span><h3>Explora el contenido</h3>'+items.map(([label,target],i)=>'<a href="'+target+'"><span>'+String(i+1).padStart(2,'0')+'</span>'+label+'</a>').join('')+'</nav>'}
 function render(){
+  if(!document.querySelector('link[href*="footer.css"]')){const l=document.createElement('link');l.rel='stylesheet';l.href='/assets/footer.css?v=20261219-gallery-footer';document.head.appendChild(l);}
   if(!p)return;
   document.title=`${p.title} — NegativeStudios`;
   if(!document.querySelector('link[href*="refresh.css"]')){
     const l=document.createElement('link');l.rel='stylesheet';l.href=asset('assets/refresh.css?v=20260930a');document.head.appendChild(l);
   }
-  [['studio-wide.css','20261219-experience-rework'],['action-layout.css','20261023b']].forEach(([name,version])=>{
+  [['studio-wide.css','20261219-gallery-footer'],['action-layout.css','20261023b']].forEach(([name,version])=>{
     if(!document.querySelector('link[href*="'+name+'"]')){const l=document.createElement('link');l.rel='stylesheet';l.href=asset('assets/'+name+'?v='+version);document.head.appendChild(l);}
   });
   const icon=document.querySelector('link[rel="icon"]');if(icon)icon.href=href('assets/media/brand-icon.webp');
@@ -497,7 +509,7 @@ function render(){
   const sections=key==='overland'?'':p.sections.map((s,index)=>`<section class="nmc-section project-story-section" id="project-section-${index+1}">${s.title?`<span class="project-section-number">${String(index+1).padStart(2,'0')}</span><h2 class="nmc-section-title">${esc(s.title)}</h2>`:''}${s.p.map(x=>`<p>${esc(x)}</p>`).join('')}</section>`).join('');
   const story=key==='overland'?overlandContentMarkup():sections;
   document.querySelector('#projectPage').innerHTML=projectHero()+overlandMarkup()+`<section class="section project-content-section" id="projectContent"><div class="container project-content-layout"><aside class="project-detail-rail">${projectOutline()}<div class="project-rail-note"><span>NEGATIVE / ARCHIVE</span><a href="${p.source}" target="_blank" rel="noreferrer">Consultar referencia original ↗</a></div></aside><article class="nmc-copy project-detail-content"><div class="project-overview-block" id="projectOverview">${story}</div>${visualSections()}${videos()}${links()}${comments()}</article></div></section>`;
-  initProjectMediaCarousels();if(key==='overland'){installOverlandStyles();initOverlandProgress();initOverlandCountdown();}
+  initProjectGalleryViewer();if(key==='overland'){installOverlandStyles();initOverlandProgress();initOverlandCountdown();}
   document.body.insertAdjacentHTML('beforeend',footer());
   if(!document.querySelector('script[src*="dev-runtime.js"]')){const ds=document.createElement('script');ds.src=asset('assets/dev-runtime.js?v=10');document.body.appendChild(ds);}
   const menu=document.querySelector('.menu-btn'),n=document.querySelector('#navLinks');menu?.addEventListener('click',()=>{n?.classList.toggle('open');menu.setAttribute('aria-expanded',n?.classList.contains('open')?'true':'false');});
