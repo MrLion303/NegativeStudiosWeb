@@ -68,6 +68,7 @@ function getNmcVisualGroups(){
     else if(/teaser/.test(lower)){key='teasers';title='TEASERS';description='Adelantos visuales publicados para esta temporada.'}
     else if(/colaborac/.test(lower)){key='collabs';title='COLABORACIONES';description='Participaciones y colaboraciones de la temporada.'}
     else if(/pase_de_batalla|pase de batalla/.test(lower)){key='battlepass';title='PASE DE BATALLA';description='Contenido y recompensas del pase de temporada.'}
+    else if(/inventario|objetos?|recompensas?|jugabilidad|gameplay|capturas?_de_juego|contenido_del_juego/.test(lower)){key='game-content';title='CONTENIDO DEL JUEGO';description='Elementos, capturas y recursos que muestran el contenido jugable de la temporada.'}
     else if(/items_promocionales|icon_serie|promocional|miniatura|categorias|fondo|principal|logo/.test(lower)){key='identity';title='IDENTIDAD Y CONTENIDO PROMOCIONAL';description='Portadas, identidad y material promocional.'}
     if(!groups.has(key))groups.set(key,{title,description,items:[]});
     groups.get(key).items.push(item);
@@ -84,10 +85,10 @@ function gallery(){
     const items=group.items||[];
     const cards=items.map((item,index)=>{
       const source=href(item[0]),label=esc(item[1]||'Recurso visual');
-      const preserveDetails=/mapa|map|pase de batalla|inventario|captura|plano|estad[ií]stica/i.test((group.title||'')+' '+label);
+      const preserveDetails=/mapa|map|pase de batalla|inventario|captura|plano|estad[ií]stica|contenido del juego/i.test((group.title||'')+' '+label);
       const fit=preserveDetails?'contain':'cover';
       const backdrop=source.replace(/'/g,'%27').replace(/\\/g,'%5C');
-      return `<figure class="project-visual-card"><button class="project-gallery-zoom" type="button" style="--gallery-backdrop:url('${backdrop}');--gallery-fit:${fit}" data-gallery-open data-gallery-src="${source}" data-gallery-caption="${label}" aria-label="Ampliar: ${label}"><img src="${source}" alt="${label}" loading="lazy" decoding="async"><span class="project-gallery-zoom-indicator" aria-hidden="true">↗</span></button><figcaption><span>${String(index+1).padStart(2,'0')}</span>${label}</figcaption></figure>`;
+      return `<figure class="project-visual-card"><button class="project-gallery-zoom" type="button" style="--gallery-backdrop:url('${backdrop}');--gallery-fit:${fit}" data-gallery-open data-gallery-src="${source}" data-gallery-caption="${label}" aria-label="Ampliar: ${label}"><img src="${source}" alt="${label}" loading="lazy" decoding="async"><span class="project-gallery-zoom-indicator" aria-hidden="true">↗</span></button><figcaption><span class="project-visual-index">${String(index+1).padStart(2,'0')}</span><span class="project-visual-caption">${label}</span></figcaption></figure>`;
     }).join('');
     if(!items.length)return '';
     return '<section class="project-visual-group" id="nmc-visual-'+(groupIndex+1)+'"><header class="project-visual-heading"><span class="eyebrow">TEMPORADA / '+String(groupIndex+1).padStart(2,'0')+'</span><h2>'+esc(group.title)+'</h2><p>'+esc(group.description)+'</p></header><div class="project-visual-grid project-masonry-gallery">'+cards+'</div></section>';

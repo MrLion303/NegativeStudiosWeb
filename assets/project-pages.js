@@ -120,6 +120,7 @@ function getVisualGroups(){
     let key='art',title='ARTE E IDENTIDAD',description='Imágenes oficiales y recursos visuales del proyecto.';
     if(/mapa|map_/.test(keyText)){key='maps';title='MAPAS Y TERRITORIOS';description='Mapas y referencias visuales del mundo.'}
     else if(/teaser/.test(keyText)){key='teasers';title='TEASERS';description='Adelantos visuales publicados para el proyecto.'}
+    else if(/captura|inventario|jugabilidad|gameplay|objetos?|escena|construcci[oó]n|mec[aá]nica|sistema/.test(keyText)){key='gameplay';title='CONTENIDO DEL JUEGO';description='Capturas, recursos y elementos que muestran la experiencia dentro del juego.'}
     else if(/gregor|eliana|personaje|personajes/.test(keyText)){key='characters';title='PERSONAJES';description='Personajes que forman parte de esta experiencia.'}
     else if(/muerte|eliminaci|registro/.test(keyText)){key='records';title='REGISTROS DE PARTIDA';description='Registros y momentos documentados durante el proyecto.'}
     else if(/promoc|categor|evento|gala/.test(keyText)){key='promotion';title='PROMOCIÓN Y EVENTOS';description='Material relacionado con la difusión y los eventos.'}
@@ -134,10 +135,10 @@ function visualSections(){
   const visualCard=(item,index,group)=>{
     const source=href(item[0]);
     const label=esc(item[1]||'Recurso visual');
-    const preserveDetails=/mapa|map|pase de batalla|inventario|captura|plano|estad[ií]stica/i.test((group.title||'')+' '+label);
+    const preserveDetails=/mapa|map|pase de batalla|inventario|captura|plano|estad[ií]stica|producci|contenido del juego/i.test((group.title||'')+' '+label);
     const fit=preserveDetails?'contain':'cover';
     const backdrop=source.replace(/'/g,'%27').replace(/\\/g,'%5C');
-    return `<figure class="project-visual-card"><button class="project-gallery-zoom" type="button" style="--gallery-backdrop:url('${backdrop}');--gallery-fit:${fit}" data-gallery-open data-gallery-src="${source}" data-gallery-caption="${label}" aria-label="Ampliar: ${label}"><img src="${source}" alt="${label}" loading="lazy" decoding="async"><span class="project-gallery-zoom-indicator" aria-hidden="true">↗</span></button><figcaption><span>${String(index+1).padStart(2,'0')}</span>${label}</figcaption></figure>`;
+    return `<figure class="project-visual-card"><button class="project-gallery-zoom" type="button" style="--gallery-backdrop:url('${backdrop}');--gallery-fit:${fit}" data-gallery-open data-gallery-src="${source}" data-gallery-caption="${label}" aria-label="Ampliar: ${label}"><img src="${source}" alt="${label}" loading="lazy" decoding="async"><span class="project-gallery-zoom-indicator" aria-hidden="true">↗</span></button><figcaption><span class="project-visual-index">${String(index+1).padStart(2,'0')}</span><span class="project-visual-caption">${label}</span></figcaption></figure>`;
   };
   return '<section class="project-visual-collection" id="projectVisuals" aria-label="Imágenes, mapas y material visual">'+groups.map((group,groupIndex)=>{
     const items=group.items||[];
@@ -145,8 +146,12 @@ function visualSections(){
     return '<section class="project-visual-group" id="project-visual-'+(groupIndex+1)+'"><header class="project-visual-heading"><span class="eyebrow">ARCHIVO VISUAL / '+String(groupIndex+1).padStart(2,'0')+'</span><h2>'+esc(group.title||'Material visual')+'</h2>'+(group.description?'<p>'+esc(group.description)+'</p>':'')+'</header><div class="project-visual-grid project-masonry-gallery">'+items.map((item,index)=>visualCard(item,index,group)).join('')+'</div></section>';
   }).join('')+'</section>';
 }
+function sortVideoGroups(groups){
+  const rank=group=>{const title=String(group.title||'').toLowerCase();if(/tr[aá]iler|trailer|gameplay/.test(title))return 0;if(/evento|transmisi|gala/.test(title))return 1;if(/historia|lore|audio/.test(title))return 2;if(/teaser|adelanto/.test(title))return 4;return 3;};
+  return groups.slice().sort((a,b)=>rank(a)-rank(b));
+}
 function getVideoGroups(){
-  if(Array.isArray(p.videoGroups)&&p.videoGroups.length)return p.videoGroups;
+  if(Array.isArray(p.videoGroups)&&p.videoGroups.length)return sortVideoGroups(p.videoGroups);
   const groups=new Map();
   (p.videos||[]).forEach(item=>{
     const title=item[1]||'',lower=title.toLowerCase();
@@ -158,10 +163,7 @@ function getVideoGroups(){
     if(!groups.has(key))groups.set(key,{title:name,description,items:[]});
     groups.get(key).items.push(item);
   });
-  return Array.from(groups.values()).sort((a,b)=>{
-    const rank=group=>{const title=String(group.title||'').toLowerCase();if(/tr[aá]iler|trailer|gameplay/.test(title))return 0;if(/evento|transmisi|gala/.test(title))return 1;if(/historia|lore|audio/.test(title))return 2;if(/teaser|adelanto/.test(title))return 4;return 3;};
-    return rank(a)-rank(b);
-  });
+  return sortVideoGroups(Array.from(groups.values()));
 }
 function videos(){
   const groups=getVideoGroups();

@@ -239,9 +239,16 @@ h1,h2,h3,h4,.display,.title,.nmc-title,.project-detail-heading,.project-detail-d
   padding-top:2px!important;
 }
 .project-visual-grid.project-masonry-gallery .project-visual-card figcaption{
+  display:flex!important;
+}
+.project-visual-grid.project-masonry-gallery .project-visual-card .project-visual-index{flex:0 0 auto!important}
+.project-visual-grid.project-masonry-gallery .project-visual-card .project-visual-caption{
   display:-webkit-box!important;
+  min-width:0!important;
   -webkit-box-orient:vertical!important;
   -webkit-line-clamp:2!important;
+  overflow:hidden!important;
+  overflow-wrap:anywhere!important;
 }
 @media(max-width:960px){
   .project-visual-grid.project-masonry-gallery{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}
