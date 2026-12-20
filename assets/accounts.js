@@ -59,7 +59,7 @@
   }
 
   function ensureStyles() {
-    const href = new URL('assets/account.css?v=20261219-experience-rework', SITE_ROOT).href;
+    const href = new URL('assets/account.css?v=20261220-mobile-download-cta', SITE_ROOT).href;
     if (!$$('link[rel="stylesheet"]').some(link => link.href === href)) {
       const link = document.createElement('link');
       link.rel = 'stylesheet';
