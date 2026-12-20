@@ -1,0 +1,199 @@
+/* NegativeStudios — palette bridge for Negative Client pages.
+   Uses the shared purple / blue / cyan identity from site-consistency.css. */
+.launcher-page{
+  background:var(--ns-bg,#080b16)!important;
+  color:var(--ns-text,#f4f5ff)!important;
+}
+
+/* Negative Client product page */
+.launcher-page .client-hero-v3{
+  background:
+    radial-gradient(ellipse at 82% 30%,rgba(144,101,255,.19),transparent 42rem),
+    radial-gradient(ellipse at 14% 88%,rgba(82,123,255,.10),transparent 36rem),
+    linear-gradient(180deg,#0b1020 0%,var(--ns-bg) 92%)!important;
+}
+.launcher-page .client-hero-v3:before{
+  background-image:
+    linear-gradient(rgba(167,139,250,.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(167,139,250,.035) 1px,transparent 1px)!important;
+}
+.launcher-page .client-v3-eyebrow{color:var(--ns-purple-soft)!important}
+.launcher-page .client-hero-v3-copy h1 span{
+  -webkit-text-stroke:1.5px var(--ns-purple-soft)!important;
+  text-shadow:0 0 38px rgba(144,101,255,.12);
+}
+.launcher-page .client-hero-v3-copy>p{color:#c1c6da!important}
+.launcher-page .client-v3-button{
+  border-color:rgba(180,155,255,.58)!important;
+}
+.launcher-page .client-v3-button.primary{
+  color:#fff!important;
+  background:linear-gradient(115deg,var(--ns-purple),var(--ns-blue))!important;
+  border-color:rgba(180,155,255,.7)!important;
+  box-shadow:0 10px 28px rgba(82,123,255,.2);
+}
+.launcher-page .client-v3-button.secondary{
+  color:var(--ns-text)!important;
+  background:rgba(16,23,41,.76)!important;
+  border-color:var(--ns-line-strong)!important;
+}
+.launcher-page .client-v3-button.secondary:hover{
+  border-color:var(--ns-purple-soft)!important;
+  color:#fff!important;
+}
+.launcher-page .client-v3-status{color:var(--ns-muted)!important}
+.launcher-page .client-v3-status i{
+  background:var(--ns-cyan)!important;
+  box-shadow:0 0 12px rgba(69,217,223,.48)!important;
+}
+.launcher-page .client-v3-preview{
+  border-color:var(--ns-line-strong)!important;
+  background:linear-gradient(145deg,#151e33,#0a0e1d)!important;
+  box-shadow:0 30px 95px rgba(0,0,0,.42),0 0 54px rgba(144,101,255,.10)!important;
+}
+.launcher-page .client-v3-window-lights i:first-child{background:var(--ns-purple)!important}
+.launcher-page .client-v3-window-bar small{color:#929cba!important}
+.launcher-page .client-v3-screen{
+  background:#060812!important;
+  border-color:rgba(167,139,250,.18)!important;
+}
+.launcher-page .client-v3-screen img{background:#060812!important}
+.launcher-page .client-v3-preview-footer span{color:var(--ns-purple-soft)!important}
+.launcher-page .client-v3-ribbon{
+  border-color:var(--ns-line)!important;
+  background:rgba(16,23,41,.76)!important;
+  color:var(--ns-muted)!important;
+}
+.launcher-page .client-v3-ribbon span:first-child{color:var(--ns-purple-soft)!important}
+.launcher-page .client-platforms-v3{
+  background:linear-gradient(180deg,#0a0e1c,#080b16)!important;
+}
+.launcher-page .client-v3-section-heading h2 span,
+.launcher-page .client-v3-end h2 span{
+  background:linear-gradient(100deg,var(--ns-purple-soft),var(--ns-blue) 58%,var(--ns-cyan))!important;
+  -webkit-background-clip:text!important;
+  background-clip:text!important;
+  color:transparent!important;
+  -webkit-text-fill-color:transparent!important;
+}
+.launcher-page .client-v3-section-heading>p,
+.launcher-page .client-v3-platform p,
+.launcher-page .client-v3-purpose-list article p,
+.launcher-page .client-v3-end-inner>div:last-child p{color:var(--ns-muted)!important}
+.launcher-page .client-v3-platform-grid{
+  border-color:var(--ns-line)!important;
+  background:var(--ns-line)!important;
+}
+.launcher-page .client-v3-platform{
+  background:linear-gradient(145deg,#101729,#0b1020)!important;
+}
+.launcher-page .client-v3-platform.available{
+  background:linear-gradient(145deg,rgba(144,101,255,.15),rgba(16,23,41,.96) 68%)!important;
+}
+.launcher-page .client-v3-platform-meta{color:var(--ns-purple-soft)!important}
+.launcher-page .client-v3-platform.disabled .client-v3-platform-meta,
+.launcher-page .client-v3-platform.disabled .client-v3-platform-soon{color:#929cba!important}
+.launcher-page .client-v3-platform>a,
+.launcher-page .client-v3-purpose-list article>b,
+.launcher-page .client-v3-purpose-list article>span{color:var(--ns-purple-soft)!important}
+.launcher-page .client-v3-platform>a{border-top-color:var(--ns-line)!important}
+.launcher-page .client-v3-purpose{
+  background:linear-gradient(180deg,#0b1020,#080b16)!important;
+}
+.launcher-page .client-v3-purpose-list,
+.launcher-page .client-v3-purpose-list article,
+.launcher-page .client-v3-end-inner{
+  border-color:var(--ns-line)!important;
+}
+.launcher-page .client-v3-end{background:#080b16!important}
+
+/* Shared navigation actions, including the account control added at runtime. */
+.launcher-page .nav-actions .ns-account-link:not(.ns-account-link--profile){
+  border-color:rgba(180,155,255,.48)!important;
+  background:rgba(144,101,255,.10)!important;
+  color:var(--ns-text)!important;
+}
+.launcher-page .nav-actions .ns-account-link:not(.ns-account-link--profile):hover{
+  border-color:var(--ns-purple-soft)!important;
+  background:rgba(144,101,255,.18)!important;
+}
+.launcher-page .ns-account-link--profile{border-color:rgba(180,155,255,.5)!important}
+.launcher-page .ns-account-avatar-fallback{
+  background:linear-gradient(135deg,var(--ns-purple),var(--ns-blue))!important;
+  color:#fff!important;
+}
+
+/* Shared footer on the Negative Client routes. */
+.launcher-page .ns-site-footer{
+  background:linear-gradient(180deg,#0d1020,#090b17)!important;
+  border-top:1px solid var(--ns-line)!important;
+}
+.launcher-page .ns-footer-column h4,
+.launcher-page .ns-footer-bottom p a{color:var(--ns-purple-soft)!important}
+.launcher-page .ns-footer-divider{background:rgba(167,139,250,.22)!important}
+.launcher-page .ns-footer-column a:hover{color:var(--ns-cyan)!important}
+
+/* Windows download hand-off page */
+.download-route-page{
+  background:
+    radial-gradient(ellipse 42rem 34rem at 78% 18%,rgba(144,101,255,.15),transparent 72%),
+    radial-gradient(ellipse 36rem 30rem at 8% 76%,rgba(82,123,255,.08),transparent 72%),
+    linear-gradient(180deg,#0b1020 0,var(--ns-bg) 42rem,var(--ns-bg) 100%)!important;
+  color:var(--ns-text)!important;
+}
+.download-route-hero:before{
+  background-image:
+    linear-gradient(rgba(167,139,250,.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(167,139,250,.035) 1px,transparent 1px)!important;
+}
+.download-route-title span{
+  -webkit-text-stroke:1.5px var(--ns-purple-soft)!important;
+}
+.download-route-lead{color:#c1c6da!important}
+.download-route-status{
+  border-color:rgba(144,101,255,.35)!important;
+  background:rgba(144,101,255,.09)!important;
+  color:#d3c8ff!important;
+}
+.download-route-status-dot{
+  background:var(--ns-cyan)!important;
+  box-shadow:0 0 14px rgba(69,217,223,.52)!important;
+}
+.download-route-actions .btn.primary{
+  background:linear-gradient(115deg,var(--ns-purple),var(--ns-blue))!important;
+  border-color:rgba(180,155,255,.65)!important;
+  color:#fff!important;
+  box-shadow:0 10px 28px rgba(82,123,255,.2)!important;
+}
+.download-route-actions .btn.ghost{
+  background:rgba(16,23,41,.76)!important;
+  border-color:var(--ns-line-strong)!important;
+}
+.download-route-card{
+  border-color:var(--ns-line-strong)!important;
+  background:
+    radial-gradient(circle at 80% 10%,rgba(144,101,255,.15),transparent 16rem),
+    linear-gradient(145deg,#151e33,#0a0e1d)!important;
+}
+.download-route-card:before{border-color:rgba(167,139,250,.13)!important}
+.download-route-card-top{border-bottom-color:var(--ns-line)!important}
+.download-route-card-top img{filter:drop-shadow(0 0 22px rgba(144,101,255,.24))!important}
+.download-route-card-top span,
+.download-route-footnote span,
+.download-route-footnote a b{color:var(--ns-purple-soft)!important}
+.download-route-card-top strong,
+.download-route-product>span,
+.download-route-card-bottom span,
+.download-route-note{color:var(--ns-muted)!important}
+.download-route-card-bottom{border-top-color:var(--ns-line)!important}
+.download-route-card-line{background:rgba(167,139,250,.14)!important}
+.download-route-card-line span{background:linear-gradient(90deg,var(--ns-purple),var(--ns-blue),var(--ns-cyan))!important}
+.download-route-footnote{
+  border-color:var(--ns-line)!important;
+  background:rgba(16,23,41,.58)!important;
+}
+.download-route-footnote p{color:var(--ns-muted)!important}
+.download-route-footnote a:hover{color:var(--ns-cyan)!important}
+@media(prefers-reduced-motion:reduce){
+  .download-route-status-dot,.download-route-card-line span{animation:none!important}
+}
