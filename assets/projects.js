@@ -48,8 +48,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     const projectById = new Map(projects.map(project => [project.id, project]));
     const used = new Set();
     const grouped = new Map(phaseOrder.map(phase => [phase, []]));
-    for (const phase of phaseOrder.slice(0, 3)) {
-      for (const id of orderedIds[phase]) {
+    for (const phase of phaseOrder) {
+      for (const id of (orderedIds[phase] || [])) {
         const project = projectById.get(id);
         if (project && !used.has(id)) {
           grouped.get(phase).push(project);
