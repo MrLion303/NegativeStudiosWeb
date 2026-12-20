@@ -107,31 +107,46 @@
 }
 .launcher-page .client-v3-end{background:#080b16!important}
 
-/* Shared navigation actions, including the account control added at runtime. */
-.launcher-page .nav-actions .ns-account-link:not(.ns-account-link--profile){
-  border-color:rgba(180,155,255,.48)!important;
-  background:rgba(144,101,255,.10)!important;
-  color:var(--ns-text)!important;
+/* Navigation: keep Negative Client identical to the homepage header. */
+.launcher-page .nav{
+  background:rgba(8,11,22,.76)!important;
+  border-bottom:1px solid rgba(167,139,250,.16)!important;
+  box-shadow:0 12px 40px rgba(0,0,0,.16)!important;
+  backdrop-filter:blur(22px) saturate(145%)!important;
+  -webkit-backdrop-filter:blur(22px) saturate(145%)!important;
 }
-.launcher-page .nav-actions .ns-account-link:not(.ns-account-link--profile):hover{
-  border-color:var(--ns-purple-soft)!important;
-  background:rgba(144,101,255,.18)!important;
+.launcher-page .nav-links{gap:22px!important}
+.launcher-page .nav-links a{
+  color:#bac3d8!important;
+  font-weight:600!important;
+  transition:color .2s ease,transform .2s ease!important;
 }
-.launcher-page .ns-account-link--profile{border-color:rgba(180,155,255,.5)!important}
-.launcher-page .ns-account-avatar-fallback{
-  background:linear-gradient(135deg,var(--ns-purple),var(--ns-blue))!important;
+.launcher-page .nav-links a:after{
+  background:linear-gradient(90deg,var(--ns-purple),var(--ns-blue),var(--ns-cyan))!important;
+  height:2px!important;
+}
+.launcher-page .nav-links a:hover,
+.launcher-page .nav-links a.active{color:#fff!important}
+.launcher-page .nav-cta,
+.launcher-page .nav-actions .client-download:not(.ns-account-link),
+.launcher-page .nav-actions .ns-account-link:not(.ns-account-link--profile),
+.launcher-page .nav-download{
+  border:1px solid rgba(180,155,255,.55)!important;
+  border-radius:13px!important;
+  background:linear-gradient(115deg,var(--ns-purple),var(--ns-blue))!important;
   color:#fff!important;
+  box-shadow:0 8px 26px rgba(82,123,255,.19)!important;
+  font-weight:750!important;
+}
+.launcher-page .nav-cta:hover,
+.launcher-page .nav-actions .client-download:hover,
+.launcher-page .nav-download:hover{
+  box-shadow:0 12px 34px rgba(144,101,255,.3)!important;
+  transform:translateY(-2px)!important;
 }
 
-/* Shared footer on the Negative Client routes. */
-.launcher-page .ns-site-footer{
-  background:linear-gradient(180deg,#0d1020,#090b17)!important;
-  border-top:1px solid var(--ns-line)!important;
-}
-.launcher-page .ns-footer-column h4,
-.launcher-page .ns-footer-bottom p a{color:var(--ns-purple-soft)!important}
-.launcher-page .ns-footer-divider{background:rgba(167,139,250,.22)!important}
-.launcher-page .ns-footer-column a:hover{color:var(--ns-cyan)!important}
+/* Footer: use the exact shared styles and markup from the homepage.
+   Do not add launcher-specific footer colors or backgrounds. */
 
 /* Windows download hand-off page */
 .download-route-page{
